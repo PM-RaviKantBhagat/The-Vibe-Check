@@ -50,7 +50,7 @@ body{background:#f1eee8;color:#111}
 .hero-primary{background:#e5222b;color:#fff}.hero-secondary{border:1px solid #fff;color:#fff;min-width:142px}
 .ticker{display:none}
 .section{padding:25px 4.7% 34px}
-#moods{background:#e9e6e0;background-image:linear-gradient(135deg,#e4e0d9,#f3f0e9 48%,#ddd9d1)}
+#moods{background:#e9e6e0;background-image:radial-gradient(ellipse at 15% 20%,#c7c1bc55 0 1px,transparent 2px),radial-gradient(ellipse at 75% 60%,#bcb5ae44 0 1px,transparent 2px),linear-gradient(135deg,#e4e0d9,#f3f0e9 48%,#ddd9d1)}
 .section-head{margin-bottom:22px;align-items:center}
 .section h2{font-size:25px;letter-spacing:-.035em;margin:0;color:#101010}
 .eyebrow{display:none}
@@ -112,10 +112,10 @@ body{background:#f1eee8;color:#111}
 </section>
 <section class="section" id="moods"><div class="section-head"><div><div class="eyebrow">FIVE WORLDS. FIVE STORIES.</div><h2>Explore the Collections</h2></div><a class="textlink" href="#moods">View All Collections　→</a></div>
 <div class="moods">
-<a class="mood" href="#shop" onclick="filterMood('Japan After Dark')"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=650&q=80" alt=""><span><small>01 / AFTER HOURS</small>Japan After Dark ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Lost Civilisations')"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=650&q=80" alt=""><span><small>02 / ANCIENT ENERGY</small>Lost Civilisations ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Gods of Olympus')"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=650&q=80" alt=""><span><small>03 / DIVINE CHAOS</small>Gods of Olympus ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Devlok')"><img src="https://images.unsplash.com/photo-1604608672516-7e4f7f6f0a5d?auto=format&fit=crop&w=650&q=80" alt=""><span><small>04 / ROOTED IN MYTH</small>Devlok ↗</span></a>
+<a class="mood" href="#shop" onclick="filterMood('Japan After Dark')"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=90" alt="Japan at night"><span><small>01 / AFTER HOURS</small>Japan After Dark ↗</span></a>
+<a class="mood" href="#shop" onclick="filterMood('Devlok')"><img src="https://images.unsplash.com/photo-1604608672516-7e4f7f6f0a5d?auto=format&fit=crop&w=900&q=90" alt="Mythic temple imagery"><span><small>02 / ROOTED IN MYTH</small>Devlok ↗</span></a>
+<a class="mood" href="#shop" onclick="filterMood('Lost Civilisations')"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=90" alt="Ancient pyramids"><span><small>03 / ANCIENT ENERGY</small>Lost Civilisations ↗</span></a>
+<a class="mood" href="#shop" onclick="filterMood('Gods of Olympus')"><img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=900&q=90" alt="Classical Greek sculpture"><span><small>04 / DIVINE CHAOS</small>Gods of Olympus ↗</span></a>
 <a class="mood" href="#shop" onclick="filterMood('Valhalla Rising')"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=650&q=80" alt=""><span><small>05 / NORTH OF NORMAL</small>Valhalla Rising ↗</span></a>
 </div></section>
 <section class="section" id="shop" style="padding-top:15px"><div class="section-head"><div><div class="eyebrow">FRESH FROM THE ART DEPARTMENT</div><h2 id="productHeading">New in Drop 002</h2></div><div style="display:flex;gap:10px;align-items:center"><input id="search" oninput="renderProducts()" placeholder="Find your vibe..." style="width:145px;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px;font:11px var(--mono);outline:0"><select id="sort" onchange="renderProducts()" style="background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px;font:11px var(--mono)"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div class="products" id="products"></div></section>
