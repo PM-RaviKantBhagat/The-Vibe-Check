@@ -565,7 +565,7 @@ const GARMENTS={
  dress:{name:'Oversized T-shirt Dress',price:1499,shape:'dress',women:['dresses'],fit:'Long oversized tee dress, falls above the knee, 220 GSM cotton.'},
  sweat:{name:'Oversized Sweatshirt',price:1899,shape:'sweat',men:['topwear','sweatshirts','winterwear'],women:['topwear','sweatshirts','winterwear'],fit:'Oversized fit, ribbed cuffs and hem, 320 GSM brushed fleece.'},
  hoodie:{name:'Oversized Hoodie',price:2299,shape:'hoodie',men:['topwear','hoodies','winterwear'],women:['topwear','hoodies','winterwear'],fit:'Oversized fit, kangaroo pocket, double-layer hood, 350 GSM fleece.'}};
-const WORLDS={cat:{name:'Cat Club'},japan:{name:'Japan After Dark'},devlok:{name:'Devlok'}};
+const WORLDS={onepiece:{name:'One Piece'},cat:{name:'Cat Club'},japan:{name:'Japan After Dark'},devlok:{name:'Devlok'}};
 const DESIGNS=[
  {id:'salary',def:'black',name:'Salary Aayi, Salary Gayi',world:'cat',art:'d003/salary-art',isNew:true,desc:'One look at the bank app on the 3rd of the month. The moth says it all.'},
  {id:'afk',def:'navy',name:'Mentally AFK',world:'cat',art:'d003/afk-art',isNew:true,desc:'Body logged in. Brain still buffering at 2%.'},
@@ -575,6 +575,20 @@ const DESIGNS=[
  {id:'seen',def:'white',name:'Seen. Ignored. Thriving.',world:'cat',art:'d003/seen-art',isNew:true,desc:'Double blue ticks, zero replies, one very relaxed cat with a cold coffee.'},
  {id:'tumse-shades',def:'black',name:'Tum Se Na Ho Payega',world:'cat',art:'tumse-shades-art',desc:'Our cat, sunglasses on, leaning on the words he lives by.'},
  {id:'tumse-chair',def:'sand',name:'Tum Se Na Ho Payega: Office Chair',world:'cat',art:'tumse-chair-art',desc:'Feet up, a mug that says “try harder bro”, and one honest box left unticked.'},
+ ...[
+  ['luffy','Monkey D. Luffy','Luffy under a red sun, straw hat tilted back, with his name running down the side in katakana.'],
+  ['joyboy','Joyboy','Gear 5 Luffy mid-laugh, hair like clouds, an elephant silhouette on the red sun.'],
+  ['ace','Portgas D. Ace','Ace in his orange hat, wrapped in flames, his ASCE tattoo on the arm.'],
+  ['shanks-1','Red-Haired Shanks','Shanks against a red sun, gulls overhead and a caped silhouette on the horizon.'],
+  ['shanks-2','Red-Haired Shanks: Crimson','A darker, minimal Shanks in deep red with his Jolly Roger below.'],
+  ['shanks-3','Shanks: Set Sail','Shanks looking up at the sky with his ship riding the waves beneath him.'],
+  ['oden','Kozuki Oden','Oden of Wano rising out of the great waves, his family crest beside him.'],
+  ['nami','Nami: Navigator','Nami with her compass and pinwheel tattoo, waves at her shoulder.'],
+  ['nami-grandline','Nami: The Grand Line','Nami and a ship’s wheel in bright orange on a washed sand tee.',{id:'sand',name:'Washed Sand',hex:'#d9cbb2'}],
+  ['chopper','Tony Tony Chopper','Chopper cheering on a cloud under a big red sun. The happiest tee we make.'],
+  ['franky','Franky','SUPER. Franky mid-laugh in his Hawaiian shirt, BF-37 on the arm.'],
+  ['kuma','Bartholomew Kuma','Kuma in his bear-ear hat, Bible-black coat and calm stare, under the red sun.']
+ ].map(([id,name,desc,col])=>({id,name,world:'onepiece',photo:true,isNew:true,menOnly:true,colour:col,desc,photos:{men:{front:['op/'+id],back:[]},women:{front:['op/'+id],back:[]},extra:[]}})),
  {id:'ronin',name:'Ronin Under the Red Sun',world:'japan',photo:true,desc:'A kitsune-masked ronin in the waves under a red sun on the front; a koi rising through cherry blossoms on the back.',
    photos:{men:{front:['japan-men-card'],back:['japan-men-back']},women:{front:['japan-women-card'],back:['japan-women-back']},extra:[['japan-detail','Print close-up']]}},
  {id:'hanuman',name:'Hanuman',world:'devlok',photo:true,pos:'50% 0%',desc:'Hanuman over a saffron Lanka skyline, his name in Devanagari below, a small trident on the back neck.',
@@ -582,12 +596,12 @@ const DESIGNS=[
 ];
 const P=[];
 for(const d of DESIGNS){
-  for(const g of ['men','women']){
+  for(const g of (d.menOnly?['men']:['men','women'])){
     const garments=d.photo?['oversized']:(g==='men'?['oversized','classic','sweat','hoodie']:['oversized','crop','dress','sweat','hoodie']);
     for(const gk of garments){
       const G=GARMENTS[gk];
-      P.push({id:`${g}-${d.id}-${gk}`,d,gender:g,gk,G,cats:G[g],price:G.price,colours:d.photo?[{id:'washed',name:'Washed Black',hex:'#2a2725'}]:[colourBy(d.def),...COLOURS.filter(c=>c.id!==d.def)],
-        name:d.name,tag:d.isNew?'Drop 003':d.id==='ronin'?'Front + back print':(gk==='hoodie'||gk==='sweat')?'Winter fav':''});
+      P.push({id:`${g}-${d.id}-${gk}`,d,gender:g,gk,G,cats:G[g],price:G.price,colours:d.photo?[d.colour||{id:'washed',name:'Washed Black',hex:'#2a2725'}]:[colourBy(d.def),...COLOURS.filter(c=>c.id!==d.def)],
+        name:d.name,tag:d.world==='onepiece'?'One Piece':d.isNew?'Drop 003':d.id==='ronin'?'Front + back print':(gk==='hoodie'||gk==='sweat')?'Winter fav':''});
     }
   }
 }
@@ -648,13 +662,13 @@ function paintNav(){
   const live=(g,list)=>list.filter(c=>count(g,c)),cols=g=>MENU[g].filter(([t,l])=>live(g,l).length);
   const col=(g,[title,list])=>`<div class="mcol"><h3>${title}</h3>${live(g,list).map(c=>`<a href="#/${g}/${c}">${CATS[c]}</a>`).join('')}</div>`;
   const colls=g=>`<div class="mcol"><h3>Collections</h3><a href="#/${g}">New arrivals</a>${Object.entries(WORLDS).map(([k,w])=>`<a href="#/${g}?c=${k}">${w.name}</a>`).join('')}</div>`;
-  const feat={men:['japan-men-card','Japan After Dark','Front and back print, ₹1,299','#/p/men-ronin-oversized'],women:['devlok-women-card','Devlok: Hanuman','The new mythology drop, ₹1,299','#/p/women-hanuman-oversized']};
+  const feat={men:['op/luffy','One Piece collection','12 new tees, ₹1,299','#/c/onepiece'],women:['devlok-women-card','Devlok: Hanuman','The new mythology drop, ₹1,299','#/p/women-hanuman-oversized']};
   $('#nav').innerHTML=['men','women'].map(g=>`<div><a class="top" href="#/${g}" aria-haspopup="true">${g==='men'?'Men':'Women'}</a>
     <div class="mega" role="region" aria-label="${g} categories"><div class="wrap" style="grid-template-columns:repeat(${cols(g).length+1},minmax(0,1fr)) 1.3fr">${cols(g).map(c=>col(g,c)).join('')}${colls(g)}
       <a class="mfeat" href="${feat[g][3]}"><img src="${src(feat[g][0])}" alt="" loading="lazy" style="object-position:50% 20%"><span>${feat[g][1]}<small>${feat[g][2]}</small></span></a></div></div></div>`).join('')
-    +`<div><a class="top" href="#/c/cat">Cat Club</a></div>`;
+    +`<div><a class="top" href="#/c/onepiece">One Piece</a></div><div><a class="top" href="#/c/cat">Cat Club</a></div>`;
   $('#mmenu').innerHTML=['men','women'].map(g=>`<details><summary>${g==='men'?'Men':'Women'}${ico('plus')}</summary><div class="sub">${cols(g).map(([t,list])=>`<h4>${t}</h4>${live(g,list).map(c=>`<a href="#/${g}/${c}" onclick="closeSheets()">${CATS[c]}<small style="color:var(--smoke)">${count(g,c)}</small></a>`).join('')}`).join('')}</div></details>`).join('')
-    +`<a href="#/c/cat" onclick="closeSheets()">Cat Club ${ico('arrow')}</a><a href="#/wishlist" onclick="closeSheets()">Wishlist ${ico('arrow')}</a><a href="#/account" onclick="closeSheets()">${user?'My account':'Login'} ${ico('arrow')}</a>`;
+    +`<a href="#/c/onepiece" onclick="closeSheets()">One Piece ${ico('arrow')}</a><a href="#/c/cat" onclick="closeSheets()">Cat Club ${ico('arrow')}</a><a href="#/wishlist" onclick="closeSheets()">Wishlist ${ico('arrow')}</a><a href="#/account" onclick="closeSheets()">${user?'My account':'Login'} ${ico('arrow')}</a>`;
   paintLogin();
 }
 function paintLogin(){
@@ -676,6 +690,7 @@ function card(p){
 
 /* ============ views ============ */
 const SLIDES=[
+ {img:'op/luffy',alt:'Model in the Monkey D. Luffy oversized tee',title:'One Piece<br>collection',lede:'Twelve Grand Line tees: Luffy, Joyboy, Ace, Shanks, Oden, Nami and the crew, printed big on washed black.',href:'#/c/onepiece',cta:'Shop One Piece',href2:'#/p/men-joyboy-oversized',cta2:'The Joyboy tee',tab:'One Piece',pos:'50% 0%',glyph:''},
  {glyph:'',img:'japan-men-card',alt:'Model in the Ronin oversized tee',title:'Japan<br>After Dark',lede:'Ronin under a red sun on the front, koi rising through the waves on the back.',href:'#/p/men-ronin-oversized',cta:'Shop the Ronin tee',href2:'#/men?c=japan',cta2:'See the world',tab:'Japan After Dark',pos:'50% 30%'},
  {glyph:'',img:'devlok-women-card',alt:'Model in the Hanuman oversized tee',title:'Devlok',lede:'Hanuman over Lanka, painted like the anime posters on your wall.',href:'#/p/women-hanuman-oversized',cta:'Shop the Hanuman tee',href2:'#/women?c=devlok',cta2:'See the world',tab:'Devlok',pos:'50% 15%'},
  {cls:'cat',glyph:'',img:'d003/salary-tee',alt:'Black tee with the Salary Aayi, Salary Gayi cat print',title:'Salary aayi.<br>Salary gayi.',lede:'Drop 003: six new Cat Club designs in eight colours, on tees, crop tops, dresses, sweatshirts and hoodies. Up to 4XL.',href:'#/c/cat',cta:'Shop Drop 003',href2:'#/p/men-salary-oversized',cta2:'The salary one',tab:'Drop 003'}];
@@ -683,7 +698,8 @@ function vHome(){
   const tile=(g,img,t,sub,pos)=>`<a class="gtile" href="#/${g}"><img src="${src(img)}" alt="" loading="lazy" style="object-position:${pos}"><div class="cap"><div><h3 class="display">${t}</h3><small>${sub}</small></div><span class="btn">Shop ${t.toLowerCase()} ${ico('arrow')}</span></div></a>`;
   const demo=(gk,g,did)=>P.find(p=>p.gk===gk&&p.gender===g&&p.d.id===did);
   const cats=[['men','oversized-tshirts','oversized','Oversized tees','black','afk'],['men','hoodies','hoodie','Hoodies','maroon','salary'],['women','sweatshirts','sweat','Sweatshirts','lavender','mujhse'],['women','tops','crop','Crop tops','white','seen'],['women','dresses','dress','T-shirt dresses','sand','kalse'],['men','classic-fit-tshirts','classic','Classic fit tees','navy','employee']];
-  const fresh=[...P.filter(p=>p.d.isNew&&p.gender==='men'&&p.gk==='oversized').slice(0,4),...[['seen','crop'],['employee','hoodie'],['kalse','dress'],['afk','sweat']].map(([d,g])=>byId(`women-${d}-${g}`))];
+  const op=P.filter(p=>p.d.world==='onepiece');
+  const fresh=[...P.filter(p=>p.d.isNew&&p.d.world==='cat'&&p.gender==='men'&&p.gk==='oversized').slice(0,4),...[['seen','crop'],['employee','hoodie'],['kalse','dress'],['afk','sweat']].map(([d,g])=>byId(`women-${d}-${g}`))];
   return `
   <section class="hero playing" id="hero" aria-roledescription="carousel" aria-label="Featured drops" onmouseenter="pause(true)" onmouseleave="pause(false)" onfocusin="pause(true)">
     <div class="slides">${SLIDES.map((s,i)=>`
@@ -701,6 +717,10 @@ function vHome(){
   <section class="sec"><div class="wrap">
     <div class="sec-head"><h2 class="display">Shop by category</h2></div>
     <div class="cats">${cats.map(([g,c,gk,label,col,did])=>{const p=demo(gk,g,did);return `<a class="catc" href="#/${g}/${c}"><span class="pic">${garmentSVG(p,colourBy(col),'front')}</span><b>${label}</b><small>${g==='men'?'Men':'Women'}, ${count(g,c)} styles</small></a>`}).join('')}</div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2 class="display">New in: One Piece</h2><a class="more" href="#/c/onepiece">See all ${op.length} ${ico('arrow')}</a></div>
+    <div class="grid">${op.slice(0,8).map(card).join('')}</div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="sec-head"><h2 class="display">New in: Drop 003</h2><a class="more" href="#/c/cat">Shop Cat Club ${ico('arrow')}</a></div>
