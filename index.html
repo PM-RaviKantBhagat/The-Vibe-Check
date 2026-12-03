@@ -577,6 +577,8 @@ const DESIGNS=[
  {id:'seen',def:'white',name:'Seen. Ignored. Thriving.',world:'cat',art:'d003/seen-art',isNew:true,desc:'Double blue ticks, zero replies, one very relaxed cat with a cold coffee.'},
  {id:'tumse-shades',def:'black',name:'Tum Se Na Ho Payega',world:'cat',art:'tumse-shades-art',desc:'Our cat, sunglasses on, leaning on the words he lives by.'},
  {id:'tumse-chair',def:'sand',name:'Tum Se Na Ho Payega: Office Chair',world:'cat',art:'tumse-chair-art',desc:'Feet up, a mug that says “try harder bro”, and one honest box left unticked.'},
+ {id:'mood-pending',name:'Mood Pending',world:'cat',photo:true,desc:'A sleepy orange cat, one loading spinner, and absolutely no plans to change. Printed on a washed-black oversized tee.',
+   photos:{men:{front:['mood-pending-men'],back:[]},women:{front:['mood-pending-women'],back:[]},extra:[]}},
  {id:'ronin',name:'Ronin Under the Red Sun',world:'japan',photo:true,desc:'A kitsune-masked ronin in the waves under a red sun on the front; a koi rising through cherry blossoms on the back.',
    photos:{men:{front:['japan-men-card','japan-men-front'],back:['japan-men-back']},women:{front:['japan-women-card','japan-women-front'],back:['japan-women-back']},extra:[['japan-detail','Print close-up'],['japan-four-view','All views']]}},
  {id:'hanuman',name:'Hanuman',world:'devlok',photo:true,pos:'50% 0%',desc:'Hanuman over a saffron Lanka skyline, his name in Devanagari below, a small trident on the back neck.',
@@ -589,7 +591,7 @@ for(const d of DESIGNS){
     for(const gk of garments){
       const G=GARMENTS[gk];
       P.push({id:`${g}-${d.id}-${gk}`,d,gender:g,gk,G,cats:G[g],price:G.price,colours:d.photo?[{id:'washed',name:'Washed Black',hex:'#2a2725'}]:[colourBy(d.def),...COLOURS.filter(c=>c.id!==d.def)],
-        name:d.name,tag:d.isNew?'Drop 003':d.photo?'Front + back print':(gk==='hoodie'||gk==='sweat')?'Winter fav':''});
+        name:d.name,tag:d.isNew?'Drop 003':d.id==='mood-pending'?'Drop 001':d.photo?'Front + back print':(gk==='hoodie'||gk==='sweat')?'Winter fav':''});
     }
   }
 }
@@ -641,7 +643,7 @@ let wish=store.get('tvc-wish-v2',[]).filter(byId);
 let user=store.get('tvc-user',null);
 const count=(g,cat)=>P.filter(p=>p.gender===g&&(!cat||p.cats.includes(cat))).length;
 function thumb(p,colourId,side='front'){
-  if(p.d.photo){const ph=p.d.photos[p.gender];return `<img src="${src(side==='back'?ph.back[0]:ph.front[0])}" alt="" loading="lazy" style="object-position:${p.d.pos||'50% 30%'}">`}
+  if(p.d.photo){const ph=p.d.photos[p.gender];return `<img src="${src(side==='back'?(ph.back[0]||ph.front[1]||ph.front[0]):ph.front[0])}" alt="" loading="lazy" style="object-position:${p.d.pos||'50% 30%'}">`}
   return garmentSVG(p,colourBy(colourId)||p.colours[0],side);
 }
 
@@ -786,7 +788,7 @@ function vProduct(id){
       <div class="gallery">
         <div class="thumbs" role="group" aria-label="Product views">${views.map((x,i)=>`<button class="${x.photo?'photo':''} ${x.dark?'dark':''}" aria-pressed="${i===st.view}" aria-label="${x.label}" onclick="pickView('${id}',${i})">${x.html}</button>`).join('')}</div>
         <div class="stage ${v.photo?'photo':''} ${v.dark?'dark':''}" id="stage">
-          <div class="side" role="group" aria-label="Front or back"><button aria-pressed="${v.side==='front'}" onclick="pickSide('${id}','front')">Front</button><button aria-pressed="${v.side==='back'}" onclick="pickSide('${id}','back')">Back</button></div>
+          ${views.some(x=>x.side==='back')?'':'<!--'}<div class="side" role="group" aria-label="Front or back"><button aria-pressed="${v.side==='front'}" onclick="pickSide('${id}','front')">Front</button><button aria-pressed="${v.side==='back'}" onclick="pickSide('${id}','back')">Back</button></div>${views.some(x=>x.side==='back')?'':'-->'}
           <div class="view">${v.big}</div><span class="note">${v.label}${p.d.photo?'':`, ${c.name}`}</span>
         </div>
       </div>
