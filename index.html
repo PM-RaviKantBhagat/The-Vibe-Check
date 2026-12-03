@@ -588,7 +588,7 @@ const DESIGNS=[
   ['chopper','Tony Tony Chopper','Chopper cheering on a cloud under a big red sun. The happiest tee we make.'],
   ['franky','Franky','SUPER. Franky mid-laugh in his Hawaiian shirt, BF-37 on the arm.'],
   ['kuma','Bartholomew Kuma','Kuma in his bear-ear hat, Bible-black coat and calm stare, under the red sun.']
- ].map(([id,name,desc,col])=>({id,name,world:'onepiece',photo:true,isNew:true,menOnly:true,colour:col,desc,photos:{men:{front:['op/'+id],back:[]},women:{front:['op/'+id],back:[]},extra:[]}})),
+ ].map(([id,name,desc,col])=>({id,name,world:'onepiece',photo:true,isNew:true,menOnly:true,colour:col,desc,photos:{men:{front:['op/'+id],back:col?[]:['op/back']},women:{front:['op/'+id],back:col?[]:['op/back']},extra:[]}})),
  {id:'ronin',name:'Ronin Under the Red Sun',world:'japan',photo:true,desc:'A kitsune-masked ronin in the waves under a red sun on the front; a koi rising through cherry blossoms on the back.',
    photos:{men:{front:['japan-men-card'],back:['japan-men-back']},women:{front:['japan-women-card'],back:['japan-women-back']},extra:[['japan-detail','Print close-up']]}},
  {id:'hanuman',name:'Hanuman',world:'devlok',photo:true,pos:'50% 0%',desc:'Hanuman over a saffron Lanka skyline, his name in Devanagari below, a small trident on the back neck.',
