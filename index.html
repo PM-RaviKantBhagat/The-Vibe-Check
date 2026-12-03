@@ -275,11 +275,11 @@ footer a:hover{color:var(--bone)}
 .showcase .sc-head .ico{width:14px;height:14px}
 .sc-body{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
 .sc-big{aspect-ratio:4/5;border-radius:6px;background:radial-gradient(circle at 50% 42%,#dcd6cd,#aea597 85%);position:relative;overflow:hidden}
-.sc-big svg{position:absolute;inset:0;width:100%;height:100%;animation:fadein .5s var(--ease)}
+.sc-big svg,.sc-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .4s var(--ease)}
 .sc-big span{position:absolute;left:8px;bottom:8px;background:rgba(12,11,10,.85);font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
 .sc-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sc-list button{padding:0;border:2px solid transparent;border-radius:6px;background:radial-gradient(circle at 50% 42%,#dcd6cd,#aea597 85%);aspect-ratio:4/5;position:relative;overflow:hidden;transition:border-color .2s}
-.sc-list button svg{width:100%;height:100%}
+.sc-list button svg,.sc-list button img{width:100%;height:100%;object-fit:cover}
 .sc-list button.live{border-color:var(--saffron)}
 .sc-list button[aria-checked=true]{border-color:var(--bone)}
 .sc-list button i{position:absolute;left:4px;right:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;background:rgba(12,11,10,.85);border-radius:99px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -549,7 +549,8 @@ const COLOURS=[
  {id:'black',name:'Jet Black',hex:'#1b1a19'},{id:'white',name:'Off White',hex:'#ebe5d9'},{id:'navy',name:'Navy Blue',hex:'#1e2a44'},
  {id:'maroon',name:'Maroon',hex:'#5a1d28'},{id:'olive',name:'Olive',hex:'#4a4e33'},{id:'lavender',name:'Lavender',hex:'#b5a4d3'},
  {id:'sand',name:'Sand',hex:'#c9b796'},{id:'bottle',name:'Bottle Green',hex:'#1f3b2e'}];
-const colourBy=id=>COLOURS.find(c=>c.id===id);
+const OPC=[{id:'washed',name:'Washed Black',hex:'#2a2725'},{id:'navy',name:'Washed Navy',hex:'#22304f'},{id:'maroon',name:'Washed Maroon',hex:'#5c1f2b'},{id:'olive',name:'Washed Olive',hex:'#4d5236'},{id:'bottle',name:'Bottle Green',hex:'#23402f'},{id:'grey',name:'Charcoal Grey',hex:'#6b6863'}];
+const colourBy=id=>COLOURS.find(c=>c.id===id)||OPC.find(c=>c.id===id);
 const CATS={topwear:'All Topwear','all-tshirts':'All T-shirts','oversized-tshirts':'Oversized T-shirts','classic-fit-tshirts':'Classic Fit T-shirts','half-sleeve-tshirts':'Half Sleeve T-shirts','boyfriend-tshirts':'Boyfriend T-shirts',shirts:'All Shirts',hoodies:'Hoodies',sweatshirts:'Sweatshirts',jackets:'Jackets',tops:'Tops & Crop Tops',dresses:'Dresses',winterwear:'All Winterwear',bottomwear:'All Bottomwear',joggers:'Joggers','track-pants':'Track Pants',trousers:'Trousers & Pants',jeans:'Jeans',shorts:'Shorts',boxers:'Boxers',cargos:'Cargos'};
 const MENU={
  men:[['Topwear',['topwear','all-tshirts','oversized-tshirts','classic-fit-tshirts','half-sleeve-tshirts','shirts']],
@@ -600,7 +601,7 @@ for(const d of DESIGNS){
     const garments=d.photo?['oversized']:(g==='men'?['oversized','classic','sweat','hoodie']:['oversized','crop','dress','sweat','hoodie']);
     for(const gk of garments){
       const G=GARMENTS[gk];
-      P.push({id:`${g}-${d.id}-${gk}`,d,gender:g,gk,G,cats:G[g],price:G.price,colours:d.photo?[d.colour||{id:'washed',name:'Washed Black',hex:'#2a2725'}]:[colourBy(d.def),...COLOURS.filter(c=>c.id!==d.def)],
+      P.push({id:`${g}-${d.id}-${gk}`,d,gender:g,gk,G,cats:G[g],price:G.price,colours:d.photo?(d.world==='onepiece'&&!d.colour?OPC:[d.colour||{id:'washed',name:'Washed Black',hex:'#2a2725'}]):[colourBy(d.def),...COLOURS.filter(c=>c.id!==d.def)],
         name:d.name,tag:d.world==='onepiece'?'One Piece':d.isNew?'Drop 003':d.id==='ronin'?'Front + back print':(gk==='hoodie'||gk==='sweat')?'Winter fav':''});
     }
   }
@@ -652,8 +653,13 @@ let bag=store.get('tvc-bag-v6',[]).filter(l=>{const p=byId(l.id);return p&&SIZES
 let wish=store.get('tvc-wish-v2',[]).filter(byId);
 let user=store.get('tvc-user',null);
 const count=(g,cat)=>P.filter(p=>p.gender===g&&(!cat||p.cats.includes(cat))).length;
+const tint=(k,cid)=>cid&&cid!=='washed'&&OPC.some(o=>o.id===cid)&&k.startsWith('op/')?'op/c/'+k.slice(3)+'-'+cid:k;
+function shot(p,colourId,side='front'){
+  if(p.d.photo){const ph=p.d.photos[p.gender],k=side==='back'?(ph.back[0]||ph.front[1]||ph.front[0]):ph.front[0];return `<img src="${src(tint(k,colourId))}" alt="" loading="lazy" style="object-position:${p.d.pos||'50% 30%'};width:100%;height:100%;object-fit:cover">`}
+  return garmentSVG(p,colourBy(colourId)||p.colours[0],side);
+}
 function thumb(p,colourId,side='front'){
-  if(p.d.photo){const ph=p.d.photos[p.gender];return `<img src="${src(side==='back'?(ph.back[0]||ph.front[1]||ph.front[0]):ph.front[0])}" alt="" loading="lazy" style="object-position:${p.d.pos||'50% 30%'}">`}
+  if(p.d.photo){const ph=p.d.photos[p.gender];return `<img src="${src(tint(side==='back'?(ph.back[0]||ph.front[1]||ph.front[0]):ph.front[0],colourId))}" alt="" loading="lazy" style="object-position:${p.d.pos||'50% 30%'}">`}
   return garmentSVG(p,colourBy(colourId)||p.colours[0],side);
 }
 
@@ -801,7 +807,7 @@ function vProduct(id){
         <div class="thumbs" role="group" aria-label="Product views">${views.map((x,i)=>`<button class="${x.photo?'photo':''} ${x.dark?'dark':''}" aria-pressed="${i===st.view}" aria-label="${x.label}" onclick="pickView('${id}',${i})">${x.html}</button>`).join('')}</div>
         <div class="stage ${v.photo?'photo':''} ${v.dark?'dark':''}" id="stage">
           ${views.some(x=>x.side==='back')?'':'<!--'}<div class="side" role="group" aria-label="Front or back"><button aria-pressed="${v.side==='front'}" onclick="pickSide('${id}','front')">Front</button><button aria-pressed="${v.side==='back'}" onclick="pickSide('${id}','back')">Back</button></div>${views.some(x=>x.side==='back')?'':'-->'}
-          <div class="view">${v.big}</div><span class="note">${v.label}${p.d.photo?'':`, ${c.name}`}</span>
+          <div class="view">${v.big}</div><span class="note">${v.label}${p.colours.length>1?`, ${c.name}`:''}</span>
         </div>
       </div>
       <div class="panel">
@@ -833,7 +839,7 @@ function vProduct(id){
 }
 function viewsFor(p,c){
   if(p.d.photo){
-    const ph=p.d.photos[p.gender],img=(k,lbl,side)=>({label:lbl,side,photo:true,html:`<img src="${src(k)}" alt="">`,big:`<img class="view" src="${src(k)}" alt="${esc(p.name)}, ${lbl.toLowerCase()}" style="object-position:${p.d.pos||'50% 30%'}">`});
+    const ph=p.d.photos[p.gender],img=(k0,lbl,side,k=tint(k0,c.id))=>({label:lbl,side,photo:true,html:`<img src="${src(k)}" alt="">`,big:`<img class="view" src="${src(k)}" alt="${esc(p.name)}, ${lbl.toLowerCase()}" style="object-position:${p.d.pos||'50% 30%'}">`});
     return [...ph.front.map((k,i)=>img(k,i?'Front, close':'Front','front')),...ph.back.map(k=>img(k,'Back','back')),...p.d.photos.extra.map(([k,l])=>img(k,l,'front'))];
   }
   return [
@@ -844,8 +850,8 @@ function viewsFor(p,c){
 function showcaseHtml(p,c){
   return `<section class="showcase" aria-label="See this design in every colour">
     <div class="sc-head"><b>See it in every colour</b><button id="scToggle" onclick="toggleShow()" aria-pressed="false">${ico('pause')}<span>Pause</span></button></div>
-    <div class="sc-body"><div class="sc-big" id="scBig">${garmentSVG(p,c,'front')}<span>${c.name}</span></div>
-      <div class="sc-list" role="radiogroup" aria-label="Preview colour">${p.colours.map(x=>`<button role="radio" data-c="${x.id}" aria-checked="${x.id===c.id}" aria-label="Show in ${x.name}" onclick="pickColour('${p.id}','${x.id}',true)" onmouseenter="previewColour('${p.id}','${x.id}')">${garmentSVG(p,x,'front')}<i>${x.name}</i></button>`).join('')}</div></div>
+    <div class="sc-body"><div class="sc-big ${p.d.photo?'ph':''}" id="scBig">${shot(p,c.id)}<span>${c.name}</span></div>
+      <div class="sc-list" role="radiogroup" aria-label="Preview colour">${p.colours.map(x=>`<button role="radio" data-c="${x.id}" aria-checked="${x.id===c.id}" aria-label="Show in ${x.name}" onclick="pickColour('${p.id}','${x.id}',true)" onmouseenter="previewColour('${p.id}','${x.id}')">${shot(p,x.id)}<i>${x.name}</i></button>`).join('')}</div></div>
   </section>`;
 }
 function sizeNote(s){const r=CHART.find(x=>x[0]===s);return `Size ${s}: fits chest ${r[4]} in. Garment chest ${r[1]} in, length ${r[2]} in.`}
@@ -923,7 +929,7 @@ function rerenderKeep(){const y=scrollY;render();scrollTo({top:y,behavior:'insta
 function pickView(id,i){pdp[id].view=i;rerenderKeep()}
 function pickSide(id,side){const p=byId(id),views=viewsFor(p,colourBy(pdp[id].colour)||p.colours[0]);const i=views.findIndex(v=>v.side===side);if(i>=0)pdp[id].view=i;rerenderKeep()}
 function pickColour(id,cid,fromShow){pdp[id].colour=cid;if(fromShow)showPaused=true;rerenderKeep();if(fromShow)toast(`Showing ${colourBy(cid).name}`,true)}
-function previewColour(id,cid){const p=byId(id),c=colourBy(cid),big=$('#scBig');if(!big)return;big.innerHTML=garmentSVG(p,c,'front')+`<span>${c.name}</span>`;$$('.sc-list button').forEach(b=>b.classList.toggle('live',b.dataset.c===cid))}
+function previewColour(id,cid){const p=byId(id),c=colourBy(cid),big=$('#scBig');if(!big)return;big.innerHTML=shot(p,cid)+`<span>${c.name}</span>`;$$('.sc-list button').forEach(b=>b.classList.toggle('live',b.dataset.c===cid))}
 function pick(id,s){
   pdp[id].size=s;$$('#sizes button').forEach(b=>b.setAttribute('aria-checked',b.textContent===s));
   $('#sizes').classList.remove('err');const h=$('#hint');h.classList.remove('err');h.textContent=sizeNote(s);
