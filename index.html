@@ -112,6 +112,7 @@ input{caret-color:var(--sun)}
 
 /* product cards */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{position:relative;min-width:0}
 .card .media{position:relative;display:block;aspect-ratio:4/5;background:var(--ash);border-radius:4px;overflow:hidden}
 .card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .9s var(--ease)}
@@ -249,6 +250,12 @@ footer a:hover{color:var(--bone)}
 .acc details[open] summary .ico{transform:rotate(45deg)}
 .acc details p{margin:0 0 18px;color:var(--body);font-size:15px;max-width:60ch}
 .buybar{display:none}
+.stylepick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}
+.stylepick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line2);background:transparent;border-radius:4px;text-align:left}
+.stylepick button b{font-size:14px}.stylepick button span{font-size:13px;color:var(--smoke)}
+.stylepick button:hover{border-color:var(--bone)}
+.stylepick button[aria-checked=true]{border-color:var(--bone);background:var(--ash2);box-shadow:inset 0 0 0 1px var(--bone)}
+.styles-note{font-size:12px;color:var(--smoke);margin-left:4px;align-self:center}
 
 /* overlays */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -326,7 +333,7 @@ td:first-child{font-weight:700}
   .slide .lede{font-size:16px;margin-bottom:22px}
   .slide .glyph{display:none}
   .pager{left:var(--gut);bottom:22px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}
+  .grid,.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}
   .band,.band.flip{grid-template-columns:1fr}.band .pic,.band.flip .pic{order:0;min-height:0;aspect-ratio:4/5}
   .story .wrap{grid-template-columns:1fr}
   .pdp{grid-template-columns:1fr;padding-top:10px}
@@ -465,7 +472,7 @@ const SIZES=['S','M','L','XL','XXL'], FREE=1999;
 const WORLDS={
   japan:{name:'Japan After Dark',img:'japan-detail',blurb:'Ronin, kitsune masks and koi under a red sun.'},
   devlok:{name:'Devlok',img:'devlok-detail',blurb:'Gods and legends from home, drawn like anime.'},
-  cat:{name:'Cat Club',img:'tumse-shades-art',blurb:'Tum se na ho payega. Neither can he.'}
+  cat:{name:'Cat Club',img:'d003/mujhse-art',blurb:'Our cat, eight moods, zero productivity.'}
 };
 const P=[
  {id:'ronin',world:'japan',name:'Ronin Under the Red Sun',short:'Ronin',price:1499,colour:'Washed black',hex:'#2a2725',tag:'Front + back print',
@@ -485,7 +492,19 @@ const P=[
   story:'Big dreams, same excuses. Corporate life, summarised in one cat.',
   imgs:[['tumse-chair-tee','Front'],['tumse-chair-art','Artwork']]}
 ];
-const VOTES=['Kal se pakka.','Salary aayi. Salary gayi.','Delulu is the solulu.','Main character, background salary.','Manager nahi, dameger ho.','Seen. Ignored. Thriving.','Mera mood? Pending hai.','Battery 2%, attitude 100%.'];
+const STYLES={tee:{label:'Oversized tee',short:'Tee',price:1299},crop:{label:"Women’s crop tee",short:'Crop tee',price:999},hoodie:{label:'Oversized hoodie',short:'Hoodie',price:2299}};
+const D3=[
+ ['mujhse','Mujhse Bhi Nahi','Our cat, lying completely flat, has reviewed your plans and declined.','For the days when the bar is on the floor, and so are you.'],
+ ['afk','Mentally AFK','Body logged in. Brain still buffering at 2%.','Wear it to the 9 a.m. stand-up. Nobody will ask you anything.'],
+ ['kalse','Bhai, Kal Se Pakka','Fast asleep on a calendar where every single day is already crossed out.','The official uniform of “I’ll start Monday”.'],
+ ['employee','Employee of the Month: Mentally Absent','At the desk, lanyard on, soul already halfway home.','Award-winning levels of not being there.'],
+ ['salary','Salary Aayi, Salary Gayi','One look at the bank app on the 3rd of the month. The moth says it all.','The salary left. The tee stays.'],
+ ['seen','Seen. Ignored. Thriving.','Double blue ticks, zero replies, one very relaxed cat with a cold coffee.','Left on read and living better than ever.']
+];
+D3.forEach(([art,name,desc,story])=>P.push({id:art,world:'cat',name,short:name.split(':')[0],price:STYLES.crop.price,colour:'Black',hex:'#1c1a19',tag:'Drop 003',flat:true,styles:true,isNew:true,desc,story,
+  imgs:[['d003/'+art+'-tee','Oversized tee'],['d003/'+art+'-crop','Women’s crop tee'],['d003/'+art+'-hoodie','Oversized hoodie'],['d003/'+art+'-art','Artwork']]}));
+const priceOf=(p,st)=>p.styles?STYLES[st||'tee'].price:p.price;
+const VOTES=['Manager nahi, dameger ho.','Meeting mein hoon. Kaam nahi kar raha.','Jugaad se ho jayega.','Delulu is the solulu.','I have a plan. Unfortunately, it’s terrible.','Currently in my F*ck it era.','Main character, background salary.','Battery 2%, attitude 100%.'];
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -494,9 +513,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const src=k=>`assets/${k}.webp`;
 const byId=id=>P.find(p=>p.id===id);
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const isFlat=k=>/-tee$|-art$|-flat$/.test(k);
+const isFlat=k=>/-tee$|-art$|-flat$|-crop$|-hoodie$/.test(k);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let bag=store.get('tvc-bag-v4',[]).filter(l=>byId(l.id)&&SIZES.includes(l.size)&&l.qty>0);
+let bag=store.get('tvc-bag-v5',[]).filter(l=>byId(l.id)&&SIZES.includes(l.size)&&l.qty>0&&(!byId(l.id).styles||STYLES[l.style]));
 let wish=store.get('tvc-wish',[]).filter(byId);
 let voted=store.get('tvc-votes2',[]);
 
@@ -508,11 +527,11 @@ function card(p){
       <span class="tag">${esc(p.tag)}</span>
       <img src="${src(p.imgs[0][0])}" alt="${esc(p.name)}" loading="lazy" style="object-position:${pos}">
       <img class="b" src="${src(p.imgs[1][0])}" alt="" loading="lazy" style="object-position:${pos}">
-      <div class="qa"><p>Quick add</p><div>${SIZES.map(s=>`<button onclick="add('${p.id}','${s}')" aria-label="Add ${esc(p.short)} in size ${s} to bag">${s}</button>`).join('')}</div></div>
+      <div class="qa"><p>Quick add${p.styles?', oversized tee':''}</p><div>${SIZES.map(s=>`<button onclick="add('${p.id}','${s}','tee')" aria-label="Add ${esc(p.short)} in size ${s} to bag">${s}</button>`).join('')}</div></div>
     </div>
     <button class="heart" data-wish-id="${p.id}" aria-pressed="${w}" aria-label="${w?'Remove from':'Save to'} wishlist" onclick="toggleWish('${p.id}')">${ico('heart')}</button>
-    <div class="meta"><div class="w">${WORLDS[p.world].name}</div><h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3><span class="price num">${money(p.price)}</span>
-      <div class="swatches"><span class="sw" style="background:${p.hex}" title="${p.colour}"></span></div></div>
+    <div class="meta"><div class="w">${WORLDS[p.world].name}</div><h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3><span class="price num">${p.styles?'From '+money(STYLES.crop.price):money(p.price)}</span>
+      <div class="swatches"><span class="sw" style="background:${p.hex}" title="${p.colour}"></span>${p.styles?'<span class="styles-note">Tee, crop tee, hoodie</span>':''}</div></div>
   </article>`;
 }
 
@@ -520,7 +539,7 @@ function card(p){
 const SLIDES=[
  {cls:'',glyph:'<span class="glyph" aria-hidden="true">夜</span>',img:'japan-men-card',alt:'Model in the Ronin oversized tee',title:'Japan<br>After Dark',lede:'Ronin under a red sun on the front, koi rising through the waves on the back.',href:'#/p/ronin',cta:'Shop the Ronin tee',href2:'#/shop/japan',cta2:'See the world',tab:'Japan After Dark',pos:'50% 30%'},
  {cls:'',glyph:'<span class="glyph dev" aria-hidden="true">देवलोक</span>',img:'devlok-women-card',alt:'Model in the Hanuman oversized tee',title:'Devlok',lede:'Hanuman over Lanka, painted like the anime posters on your wall.',href:'#/p/hanuman',cta:'Shop the Hanuman tee',href2:'#/shop/devlok',cta2:'See the world',tab:'Devlok',pos:'50% 15%'},
- {cls:'cat',glyph:'',img:'tumse-shades-tee',alt:'Black tee with the Tum Se Na Ho Payega cat print',title:'Tum se na<br>ho payega.',lede:'Our cat agrees with you. He’s not even trying, and he still looks better than both of us.',href:'#/shop/cat',cta:'Shop Cat Club',href2:'#/p/tumse-chair',cta2:'The office chair one',tab:'Cat Club'}
+ {cls:'cat',glyph:'',img:'d003/salary-tee',alt:'Black tee with the Salary Aayi, Salary Gayi cat print',title:'Salary aayi.<br>Salary gayi.',lede:'Drop 003 is here: six new Cat Club designs on oversized tees, crop tees and hoodies. Relatable, unproductive, very soft.',href:'#/shop/cat',cta:'Shop Drop 003',href2:'#/p/salary',cta2:'The salary one',tab:'Drop 003'}
 ];
 function vHome(){
   return `
@@ -540,8 +559,12 @@ function vHome(){
   </nav></div>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-head"><h2 class="display">New in Drop 002</h2><a class="more" href="#/shop">Shop all ${ico('arrow')}</a></div>
-    <div class="grid">${P.map(card).join('')}</div>
+    <div class="sec-head"><h2 class="display">New in: Drop 003</h2><a class="more" href="#/shop">Shop all ${ico('arrow')}</a></div>
+    <div class="grid g3">${P.filter(p=>p.isNew).map(card).join('')}</div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2 class="display">Drop 002: Myths and cats</h2><a class="more" href="#/shop">Shop all ${ico('arrow')}</a></div>
+    <div class="grid">${P.filter(p=>!p.isNew).map(card).join('')}</div>
   </div></section>
 
   <section class="band">
@@ -559,7 +582,7 @@ function vHome(){
   </section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-head"><h2 class="display">Vote the next print</h2><p>Desi humour is the next drop. Tap the lines that are literally you; the most-voted get artwork first.</p></div>
+    <div class="sec-head"><h2 class="display">Vote the next print</h2><p>These are already sketched for the next drop. Tap the ones that are literally you; the most-voted get printed first.</p></div>
     <div class="votes" id="votes">${votesHtml()}</div>
   </div></section>
 
@@ -603,18 +626,20 @@ function vShop(world){
 const pdpState={};
 function vProduct(id){
   const p=byId(id); if(!p)return v404();
-  const st=pdpState[id]||(pdpState[id]={size:null});
+  const st=pdpState[id]||(pdpState[id]={size:null,style:'tee'});
+  const imgs=p.styles?[...p.imgs.filter(i=>i[0].endsWith('-'+st.style)),...p.imgs.filter(i=>!i[0].endsWith('-'+st.style))]:p.imgs;
   const w=wish.includes(p.id);
   const related=P.filter(x=>x.id!==id).sort((a,b)=>(b.world===p.world)-(a.world===p.world));
   return `<div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><a href="#/shop/${p.world}">${WORLDS[p.world].name}</a><span>/</span><span aria-current="page">${esc(p.short)}</span></nav>
     <div class="pdp">
-      <div class="shots" aria-label="Product images">${p.imgs.map(([k,l],i)=>`<figure class="${isFlat(k)?'flat':''}"><img src="${src(k)}" alt="${esc(p.name)}, ${l.toLowerCase()}" ${i>1?'loading="lazy"':''} style="object-position:${p.pos||'50% 30%'}"><figcaption>${l}</figcaption></figure>`).join('')}</div>
+      <div class="shots" aria-label="Product images">${imgs.map(([k,l],i)=>`<figure class="${isFlat(k)?'flat':''}"><img src="${src(k)}" alt="${esc(p.name)}, ${l.toLowerCase()}" ${i>1?'loading="lazy"':''} style="object-position:${p.pos||'50% 30%'}"><figcaption>${l}</figcaption></figure>`).join('')}</div>
       <div class="panel">
         <a class="w" href="#/shop/${p.world}">${WORLDS[p.world].name}</a>
         <h1 class="display">${esc(p.name)}</h1>
-        <div class="price num">${money(p.price)}</div>
+        <div class="price num">${money(priceOf(p,st.style))}</div>
         <div class="tax">MRP inclusive of all taxes</div>
+        ${p.styles?`<div class="row">Style <span>${STYLES[st.style].label}</span></div><div class="stylepick" role="radiogroup" aria-label="Style">${Object.entries(STYLES).map(([k,v])=>`<button role="radio" aria-checked="${st.style===k}" onclick="pickStyle('${id}','${k}')"><b>${v.short}</b><span class="num">${money(v.price)}</span></button>`).join('')}</div>`:''}
         <p class="desc">${esc(p.desc)}</p>
         <div class="row">Colour <span><i class="sw" style="background:${p.hex}"></i>${p.colour}</span></div>
         <div class="row" style="margin-top:20px">Select size <button class="textbtn" onclick="openSize()">${ico('ruler')}Size chart</button></div>
@@ -637,7 +662,7 @@ function vProduct(id){
     <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="sec-head"><h2 class="display">Complete the vibe</h2><a class="more" href="#/shop">Shop all ${ico('arrow')}</a></div>
       <div class="grid">${related.slice(0,4).map(card).join('')}</div></section>
   </div>
-  <div class="buybar" id="buybar"><div><b>${esc(p.short)}</b><small class="num" id="bbsub">${money(p.price)}${st.size?`, size ${st.size}`:', choose a size'}</small></div><button class="btn hot" onclick="buy('${id}',true)">Add to bag</button></div>`;
+  <div class="buybar" id="buybar"><div><b>${esc(p.short)}</b><small class="num" id="bbsub">${money(priceOf(p,st.style))}${st.size?`, size ${st.size}`:', choose a size'}</small></div><button class="btn hot" onclick="buy('${id}',true)">Add to bag</button></div>`;
 }
 function fitNote(s){return {S:'fits chest 34–36 in.',M:'fits chest 36–38 in.',L:'fits chest 38–40 in.',XL:'fits chest 40–42 in.',XXL:'fits chest 42–44 in.'}[s]}
 
@@ -701,14 +726,15 @@ function pick(id,s){
   pdpState[id].size=s;
   $$('#sizes button').forEach(b=>b.setAttribute('aria-checked',b.textContent===s));
   $('#sizes').classList.remove('err');const h=$('#hint');h.classList.remove('err');h.textContent=`Size ${s} ${fitNote(s)}`;
-  const bb=$('#bbsub');if(bb)bb.textContent=`${money(byId(id).price)}, size ${s}`;
+  const bb=$('#bbsub');if(bb)bb.textContent=`${money(priceOf(byId(id),pdpState[id].style))}, size ${s}`;
 }
 function buy(id,fromBar){
   const s=pdpState[id].size;
   if(!s){const h=$('#hint');h.textContent='Choose a size to add this to your bag.';h.classList.add('err');$('#sizes').classList.add('err');
     if(fromBar)$('#sizes').scrollIntoView({behavior:'smooth',block:'center'});$('#sizes button').focus({preventScroll:!!fromBar});return}
-  add(id,s);
+  add(id,s,pdpState[id].style);
 }
+function pickStyle(id,k){pdpState[id].style=k;const y=scrollY;render();scrollTo({top:y,behavior:'instant'})}
 let bbObs;
 function watchBuybar(){const row=$('#buyRow'),bar=$('#buybar');if(!row||!bar)return;bbObs?.disconnect();bbObs=new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));bbObs.observe(row)}
 
@@ -721,23 +747,24 @@ function toggleWish(id){
 }
 
 /* ---------------- bag ---------------- */
-function add(id,size){
-  const l=bag.find(l=>l.id===id&&l.size===size);l?l.qty++:bag.push({id,size,qty:1});
-  store.set('tvc-bag-v4',bag);paintBag();toast(`${byId(id).short}, size ${size}, added to bag`,true);openSheet('bag');
+function add(id,size,style){
+  const p=byId(id);style=p.styles?(style||'tee'):undefined;
+  const l=bag.find(l=>l.id===id&&l.size===size&&l.style===style);l?l.qty++:bag.push({id,size,style,qty:1});
+  store.set('tvc-bag-v5',bag);paintBag();toast(`${p.short}${style?' '+STYLES[style].short.toLowerCase():''}, size ${size}, added to bag`,true);openSheet('bag');
 }
-function setQty(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);store.set('tvc-bag-v4',bag);paintBag()}
-function rmLine(i){bag.splice(i,1);store.set('tvc-bag-v4',bag);paintBag()}
+function setQty(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);store.set('tvc-bag-v5',bag);paintBag()}
+function rmLine(i){bag.splice(i,1);store.set('tvc-bag-v5',bag);paintBag()}
 function paintCounts(){const n=bag.reduce((s,l)=>s+l.qty,0);$$('[data-bag]').forEach(d=>d.textContent=n||'');$$('[data-wish]').forEach(d=>d.textContent=wish.length||'')}
 function paintBag(){
   paintCounts();
-  const n=bag.reduce((s,l)=>s+l.qty,0),sum=bag.reduce((s,l)=>s+l.qty*byId(l.id).price,0),left=FREE-sum;
+  const n=bag.reduce((s,l)=>s+l.qty,0),sum=bag.reduce((s,l)=>s+l.qty*priceOf(byId(l.id),l.style),0),left=FREE-sum;
   $('#bagN').textContent=n?`(${n})`:'';
   $('#bagLines').innerHTML=bag.length?bag.map((l,i)=>{const p=byId(l.id);return `<div class="line">
-    <a class="th ${p.flat?'flat':''}" href="#/p/${p.id}" onclick="closeSheets()"><img src="${src(p.imgs[0][0])}" alt="" style="object-position:${p.pos||'50% 30%'}"></a>
-    <div><h4><a href="#/p/${p.id}" onclick="closeSheets()">${esc(p.name)}</a></h4><small>${p.colour}, size ${l.size}</small><br>
+    <a class="th ${p.flat?'flat':''}" href="#/p/${p.id}" onclick="closeSheets()"><img src="${src(p.styles?'d003/'+p.id+'-'+l.style:p.imgs[0][0])}" alt="" style="object-position:${p.pos||'50% 30%'}"></a>
+    <div><h4><a href="#/p/${p.id}" onclick="closeSheets()">${esc(p.name)}</a></h4><small>${l.style?STYLES[l.style].label+', ':''}${p.colour.toLowerCase()}, size ${l.size}</small><br>
       <span class="qty"><button onclick="setQty(${i},-1)" aria-label="Decrease quantity">${ico('minus')}</button><span class="num">${l.qty}</span><button onclick="setQty(${i},1)" aria-label="Increase quantity">${ico('plus')}</button></span>
       <button class="rm" onclick="rmLine(${i})">Remove</button></div>
-    <b class="num">${money(p.price*l.qty)}</b></div>`}).join(''):`<div class="empty" style="padding:64px 0"><h2 class="display" style="font-size:36px">Bag’s empty</h2><p>Kal se pakka? Or, you know, today.</p><a class="btn" href="#/shop" onclick="closeSheets()">Shop Drop 002</a></div>`;
+    <b class="num">${money(priceOf(p,l.style)*l.qty)}</b></div>`}).join(''):`<div class="empty" style="padding:64px 0"><h2 class="display" style="font-size:36px">Bag’s empty</h2><p>Kal se pakka? Or, you know, today.</p><a class="btn" href="#/shop" onclick="closeSheets()">Shop Drop 002</a></div>`;
   $('#bagFoot').style.display=bag.length?'':'none';
   $('#bagFoot').innerHTML=`<div class="prog">${left>0?`Add <b class="num">${money(left)}</b> more for free shipping`:'Free shipping unlocked'}<div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div></div>
     <div class="sum"><span>Subtotal</span><span class="num">${money(sum)}</span></div><p class="sumnote">Inclusive of all taxes. Shipping calculated at checkout.</p>
@@ -754,9 +781,9 @@ function openSearch(){const d=$('#dlg-search');d.showModal();$('#q').value='';pa
 function setQ(s){$('#q').value=s;paintSearch();$('#q').focus()}
 function paintSearch(){
   const q=$('#q').value.trim().toLowerCase();
-  const hits=P.filter(p=>!q||[p.name,p.desc,WORLDS[p.world].name,p.colour,p.flat?'cat':''].join(' ').toLowerCase().includes(q));
+  const hits=P.filter(p=>!q||[p.name,p.desc,WORLDS[p.world].name,p.colour,p.flat?'cat':'',p.styles?'hoodie crop tee women':''].join(' ').toLowerCase().includes(q));
   $('#results').innerHTML=(q?'':`<div class="sugg">${['Japan','Hanuman','Cat','Off-white'].map(s=>`<button class="chip" onclick="setQ('${s}')">${s}</button>`).join('')}</div>`)+
-   (hits.length?`<div class="results">${hits.map(p=>`<a href="#/p/${p.id}" onclick="$('#dlg-search').close()"><span class="th ${p.flat?'flat':''}"><img src="${src(p.imgs[0][0])}" alt="" style="object-position:${p.pos||'50% 30%'}"></span><span><b>${esc(p.name)}</b><small>${WORLDS[p.world].name}, ${p.colour.toLowerCase()}</small></span><span class="num">${money(p.price)}</span></a>`).join('')}</div>`
+   (hits.length?`<div class="results">${hits.map(p=>`<a href="#/p/${p.id}" onclick="$('#dlg-search').close()"><span class="th ${p.flat?'flat':''}"><img src="${src(p.imgs[0][0])}" alt="" style="object-position:${p.pos||'50% 30%'}"></span><span><b>${esc(p.name)}</b><small>${WORLDS[p.world].name}, ${p.colour.toLowerCase()}</small></span><span class="num">${p.styles?'From '+money(STYLES.crop.price):money(p.price)}</span></a>`).join('')}</div>`
    :`<p style="color:var(--smoke);margin:0">No tees match “${esc(q)}”. Try “Japan”, “Hanuman” or “cat”.</p>`);
 }
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
