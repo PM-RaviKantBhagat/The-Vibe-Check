@@ -469,7 +469,7 @@ td:first-child{font-weight:700}
     <button class="iconbtn burger" onclick="openSheet('menu')" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
     <a class="brand" href="#/" aria-label="The Vibe Check home"><svg><use href="#logo"/></svg><span class="wm"><small>the</small><b>Vibe <i>Check</i></b></span></a>
     <nav class="nav" aria-label="Main" id="nav"></nav>
-    <button class="search" onclick="openSearch()" aria-label="Search products"><svg class="ico"><use href="#i-search"/></svg><span>Search oversized tees, hoodies, crop tops…</span><kbd>/</kbd></button>
+    <button class="search" onclick="openSearch()" aria-label="Search products"><svg class="ico"><use href="#i-search"/></svg><span>Search Luffy, Shanks, Hanuman…</span><kbd>/</kbd></button>
     <div class="tools">
       <button class="iconbtn hide-desk" id="searchM" onclick="openSearch()" aria-label="Search" style="display:none"><svg class="ico"><use href="#i-search"/></svg></button>
       <span id="loginSlot"></span>
@@ -485,8 +485,8 @@ td:first-child{font-weight:700}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="brand" href="#/"><svg><use href="#logo"/></svg><span class="wm"><small>the</small><b>Vibe <i>Check</i></b></span></a><p style="color:var(--smoke);margin:14px 0 0">Good outfits for questionable decisions.<br>Independent streetwear from Bengaluru.</p></div>
-      <div><h4>Men</h4><a href="#/men/all-tshirts">T-shirts</a><a href="#/men/oversized-tshirts">Oversized T-shirts</a><a href="#/men/hoodies">Hoodies</a><a href="#/men/sweatshirts">Sweatshirts</a></div>
-      <div><h4>Women</h4><a href="#/women/all-tshirts">T-shirts</a><a href="#/women/tops">Tops &amp; Crop Tops</a><a href="#/women/dresses">Dresses</a><a href="#/women/hoodies">Hoodies</a></div>
+      <div><h4>Men</h4><a href="#/men/all-tshirts">T-shirts</a><a href="#/men/oversized-tshirts">Oversized T-shirts</a><a href="#/c/onepiece">One Piece</a></div>
+      <div><h4>Women</h4><a href="#/women/all-tshirts">T-shirts</a><a href="#/women/oversized-tshirts">Oversized T-shirts</a></div>
       <div><h4>Help</h4><a href="#" onclick="event.preventDefault();openSize()">Size chart</a><a href="#/help">Shipping and exchanges</a><a href="#/account">My account</a><a href="mailto:hello@thevibecheck.store">Contact us</a></div>
       <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">YouTube</a></div>
     </div>
@@ -528,7 +528,7 @@ td:first-child{font-weight:700}
 <dialog id="dlg-login" aria-labelledby="loginTitle">
   <div class="dlg-head"><h2 id="loginTitle">Login or sign up</h2><button class="iconbtn" onclick="this.closest('dialog').close()" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <div class="dlg-body">
-    <div class="login-art"><svg><use href="#logo"/></svg><p>Save your wishlist and bag, and check out faster. Our cat promises not to spam you. Mostly.</p></div>
+    <div class="login-art"><svg><use href="#logo"/></svg><p>Save your wishlist and bag, and check out faster. No spam, ever.</p></div>
     <form class="lf" onsubmit="event.preventDefault();doLogin(this)" novalidate>
       <label>Name<input class="field" name="name" autocomplete="name" placeholder="What should we call you?"></label>
       <label>Email or mobile number<input class="field" name="contact" autocomplete="email" placeholder="you@email.com or 98765 43210"></label>
@@ -566,16 +566,8 @@ const GARMENTS={
  dress:{name:'Oversized T-shirt Dress',price:1499,shape:'dress',women:['dresses'],fit:'Long oversized tee dress, falls above the knee, 220 GSM cotton.'},
  sweat:{name:'Oversized Sweatshirt',price:1899,shape:'sweat',men:['topwear','sweatshirts','winterwear'],women:['topwear','sweatshirts','winterwear'],fit:'Oversized fit, ribbed cuffs and hem, 320 GSM brushed fleece.'},
  hoodie:{name:'Oversized Hoodie',price:2299,shape:'hoodie',men:['topwear','hoodies','winterwear'],women:['topwear','hoodies','winterwear'],fit:'Oversized fit, kangaroo pocket, double-layer hood, 350 GSM fleece.'}};
-const WORLDS={onepiece:{name:'One Piece'},cat:{name:'Cat Club'},japan:{name:'Japan After Dark'},devlok:{name:'Devlok'}};
+const WORLDS={onepiece:{name:'One Piece'},japan:{name:'Japan After Dark'},devlok:{name:'Devlok'}};
 const DESIGNS=[
- {id:'salary',def:'black',name:'Salary Aayi, Salary Gayi',world:'cat',art:'d003/salary-art',isNew:true,desc:'One look at the bank app on the 3rd of the month. The moth says it all.'},
- {id:'afk',def:'navy',name:'Mentally AFK',world:'cat',art:'d003/afk-art',isNew:true,desc:'Body logged in. Brain still buffering at 2%.'},
- {id:'kalse',def:'white',name:'Bhai, Kal Se Pakka',world:'cat',art:'d003/kalse-art',isNew:true,desc:'Fast asleep on a calendar where every single day is already crossed out.'},
- {id:'mujhse',def:'lavender',name:'Mujhse Bhi Nahi',world:'cat',art:'d003/mujhse-art',isNew:true,desc:'Our cat, lying completely flat, has reviewed your plans and declined.'},
- {id:'employee',def:'olive',name:'Employee of the Month: Mentally Absent',world:'cat',art:'d003/employee-art',isNew:true,desc:'At the desk, lanyard on, soul already halfway home.'},
- {id:'seen',def:'white',name:'Seen. Ignored. Thriving.',world:'cat',art:'d003/seen-art',isNew:true,desc:'Double blue ticks, zero replies, one very relaxed cat with a cold coffee.'},
- {id:'tumse-shades',def:'black',name:'Tum Se Na Ho Payega',world:'cat',art:'tumse-shades-art',desc:'Our cat, sunglasses on, leaning on the words he lives by.'},
- {id:'tumse-chair',def:'sand',name:'Tum Se Na Ho Payega: Office Chair',world:'cat',art:'tumse-chair-art',desc:'Feet up, a mug that says “try harder bro”, and one honest box left unticked.'},
  ...[
   ['luffy','Monkey D. Luffy','Luffy under a red sun, straw hat tilted back, with his name running down the side in katakana.'],
   ['joyboy','Joyboy','Gear 5 Luffy mid-laugh, hair like clouds, an elephant silhouette on the red sun.'],
@@ -672,9 +664,9 @@ function paintNav(){
   $('#nav').innerHTML=['men','women'].map(g=>`<div><a class="top" href="#/${g}" aria-haspopup="true">${g==='men'?'Men':'Women'}</a>
     <div class="mega" role="region" aria-label="${g} categories"><div class="wrap" style="grid-template-columns:repeat(${cols(g).length+1},minmax(0,1fr)) 1.3fr">${cols(g).map(c=>col(g,c)).join('')}${colls(g)}
       <a class="mfeat" href="${feat[g][3]}"><img src="${src(feat[g][0])}" alt="" loading="lazy" style="object-position:50% 20%"><span>${feat[g][1]}<small>${feat[g][2]}</small></span></a></div></div></div>`).join('')
-    +`<div><a class="top" href="#/c/onepiece">One Piece</a></div><div><a class="top" href="#/c/cat">Cat Club</a></div>`;
+    +`<div><a class="top" href="#/c/onepiece">One Piece</a></div>`;
   $('#mmenu').innerHTML=['men','women'].map(g=>`<details><summary>${g==='men'?'Men':'Women'}${ico('plus')}</summary><div class="sub">${cols(g).map(([t,list])=>`<h4>${t}</h4>${live(g,list).map(c=>`<a href="#/${g}/${c}" onclick="closeSheets()">${CATS[c]}<small style="color:var(--smoke)">${count(g,c)}</small></a>`).join('')}`).join('')}</div></details>`).join('')
-    +`<a href="#/c/onepiece" onclick="closeSheets()">One Piece ${ico('arrow')}</a><a href="#/c/cat" onclick="closeSheets()">Cat Club ${ico('arrow')}</a><a href="#/wishlist" onclick="closeSheets()">Wishlist ${ico('arrow')}</a><a href="#/account" onclick="closeSheets()">${user?'My account':'Login'} ${ico('arrow')}</a>`;
+    +`<a href="#/c/onepiece" onclick="closeSheets()">One Piece ${ico('arrow')}</a><a href="#/wishlist" onclick="closeSheets()">Wishlist ${ico('arrow')}</a><a href="#/account" onclick="closeSheets()">${user?'My account':'Login'} ${ico('arrow')}</a>`;
   paintLogin();
 }
 function paintLogin(){
@@ -698,14 +690,10 @@ function card(p){
 const SLIDES=[
  {img:'op/luffy',alt:'Model in the Monkey D. Luffy oversized tee',title:'One Piece<br>collection',lede:'Twelve Grand Line tees: Luffy, Joyboy, Ace, Shanks, Oden, Nami and the crew, printed big on washed black.',href:'#/c/onepiece',cta:'Shop One Piece',href2:'#/p/men-joyboy-oversized',cta2:'The Joyboy tee',tab:'One Piece',pos:'50% 0%',glyph:''},
  {glyph:'',img:'japan-men-card',alt:'Model in the Ronin oversized tee',title:'Japan<br>After Dark',lede:'Ronin under a red sun on the front, koi rising through the waves on the back.',href:'#/p/men-ronin-oversized',cta:'Shop the Ronin tee',href2:'#/men?c=japan',cta2:'See the world',tab:'Japan After Dark',pos:'50% 30%'},
- {glyph:'',img:'devlok-women-card',alt:'Model in the Hanuman oversized tee',title:'Devlok',lede:'Hanuman over Lanka, painted like the anime posters on your wall.',href:'#/p/women-hanuman-oversized',cta:'Shop the Hanuman tee',href2:'#/women?c=devlok',cta2:'See the world',tab:'Devlok',pos:'50% 15%'},
- {cls:'cat',glyph:'',img:'d003/salary-tee',alt:'Black tee with the Salary Aayi, Salary Gayi cat print',title:'Salary aayi.<br>Salary gayi.',lede:'Drop 003: six new Cat Club designs in eight colours, on tees, crop tops, dresses, sweatshirts and hoodies. Up to 4XL.',href:'#/c/cat',cta:'Shop Drop 003',href2:'#/p/men-salary-oversized',cta2:'The salary one',tab:'Drop 003'}];
+ {glyph:'',img:'devlok-women-card',alt:'Model in the Hanuman oversized tee',title:'Devlok',lede:'Hanuman over Lanka, painted like the anime posters on your wall.',href:'#/p/women-hanuman-oversized',cta:'Shop the Hanuman tee',href2:'#/women?c=devlok',cta2:'See the world',tab:'Devlok',pos:'50% 15%'}];
 function vHome(){
   const tile=(g,img,t,sub,pos)=>`<a class="gtile" href="#/${g}"><img src="${src(img)}" alt="" loading="lazy" style="object-position:${pos}"><div class="cap"><div><h3 class="display">${t}</h3><small>${sub}</small></div><span class="btn">Shop ${t.toLowerCase()} ${ico('arrow')}</span></div></a>`;
-  const demo=(gk,g,did)=>P.find(p=>p.gk===gk&&p.gender===g&&p.d.id===did);
-  const cats=[['men','oversized-tshirts','oversized','Oversized tees','black','afk'],['men','hoodies','hoodie','Hoodies','maroon','salary'],['women','sweatshirts','sweat','Sweatshirts','lavender','mujhse'],['women','tops','crop','Crop tops','white','seen'],['women','dresses','dress','T-shirt dresses','sand','kalse'],['men','classic-fit-tshirts','classic','Classic fit tees','navy','employee']];
   const op=P.filter(p=>p.d.world==='onepiece');
-  const fresh=[...P.filter(p=>p.d.isNew&&p.d.world==='cat'&&p.gender==='men'&&p.gk==='oversized').slice(0,4),...[['seen','crop'],['employee','hoodie'],['kalse','dress'],['afk','sweat']].map(([d,g])=>byId(`women-${d}-${g}`))];
   return `
   <section class="hero playing" id="hero" aria-roledescription="carousel" aria-label="Featured drops" onmouseenter="pause(true)" onmouseleave="pause(false)" onfocusin="pause(true)">
     <div class="slides">${SLIDES.map((s,i)=>`
@@ -717,20 +705,12 @@ function vHome(){
     <div class="pager" role="tablist" aria-label="Choose a drop">${SLIDES.map((s,i)=>`<button role="tab" aria-selected="${!i}" onclick="go(${i},true)"><span><i></i></span>${s.tab}</button>`).join('')}</div>
   </section>
   <section class="sec" style="padding-bottom:0"><div class="wrap split">
-    ${tile('men','japan-men-card','Men',`${count('men')} styles: tees, hoodies, sweatshirts`,'50% 12%')}
-    ${tile('women','japan-women-card','Women',`${count('women')} styles: tees, crop tops, dresses, hoodies`,'50% 10%')}
+    ${tile('men','japan-men-card','Men',`${count('men')} oversized tees`,'50% 12%')}
+    ${tile('women','japan-women-card','Women',`${count('women')} oversized tees`,'50% 10%')}
   </div></section>
   <section class="sec"><div class="wrap">
-    <div class="sec-head"><h2 class="display">Shop by category</h2></div>
-    <div class="cats">${cats.map(([g,c,gk,label,col,did])=>{const p=demo(gk,g,did);return `<a class="catc" href="#/${g}/${c}"><span class="pic">${garmentSVG(p,colourBy(col),'front')}</span><b>${label}</b><small>${g==='men'?'Men':'Women'}, ${count(g,c)} styles</small></a>`}).join('')}</div>
-  </div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="sec-head"><h2 class="display">New in: One Piece</h2><a class="more" href="#/c/onepiece">See all ${op.length} ${ico('arrow')}</a></div>
     <div class="grid">${op.slice(0,8).map(card).join('')}</div>
-  </div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-head"><h2 class="display">New in: Drop 003</h2><a class="more" href="#/c/cat">Shop Cat Club ${ico('arrow')}</a></div>
-    <div class="grid">${fresh.map(card).join('')}</div>
   </div></section>
   <section class="band">
     <div class="pic"><img src="${src('japan-women-back')}" alt="Back of the Ronin tee: a koi rising through waves and cherry blossoms" loading="lazy"></div>
@@ -894,7 +874,7 @@ function render(){
   if(!a)v.innerHTML=vHome();
   else if(a==='men'||a==='women')v.innerHTML=(b&&!CATS[b])?v404():vList(a,b||null);
   else if(a==='c')v.innerHTML=WORLDS[b]?vList(null,null,b):v404();
-  else if(a==='shop')v.innerHTML=vList(null,null,WORLDS[b]?b:'cat');
+  else if(a==='shop')v.innerHTML=vList(null,null,WORLDS[b]?b:'onepiece');
   else if(a==='p'){if(!byId(b)&&byId(`men-${b}-oversized`)){location.replace(`#/p/men-${b}-oversized`);return}v.innerHTML=vProduct(b)}
   else if(a==='wishlist')v.innerHTML=vWish();
   else if(a==='account')v.innerHTML=vAccount();
@@ -1016,8 +996,8 @@ function paintSearch(){
   const q=$('#q').value.trim().toLowerCase();
   const words=q.split(/\s+/).filter(Boolean);
   const hits=P.filter(p=>{const hay=[p.name,p.d.desc,WORLDS[p.d.world].name,p.G.name,p.gender==='men'?'men mens':'women womens',p.cats.map(c=>CATS[c]).join(' ')].join(' ').toLowerCase();return words.every(w=>hay.includes(w))});
-  const shown=q?hits.slice(0,24):P.filter(p=>p.d.isNew&&p.gk==='oversized').slice(0,6);
-  $('#results').innerHTML=(q?'':`<div class="sugg">${['Oversized','Hoodie','Crop top','Dress','Salary','Hanuman','Women sweatshirt'].map(s=>`<button class="chip" onclick="setQ('${s}')">${s}</button>`).join('')}</div>`)+
+  const shown=q?hits.slice(0,24):P.filter(p=>p.d.world==='onepiece').slice(0,6);
+  $('#results').innerHTML=(q?'':`<div class="sugg">${['Luffy','Shanks','Nami','Ace','Hanuman','Ronin','Women'].map(s=>`<button class="chip" onclick="setQ('${s}')">${s}</button>`).join('')}</div>`)+
    (shown.length?`<div class="results">${shown.map(p=>`<a href="#/p/${p.id}" onclick="$('#dlg-search').close()"><span class="th ${p.d.photo?'photo':''}">${thumb(p,p.colours[0].id)}</span><span><b>${esc(p.name)}</b><small>${p.gender==='men'?'Men’s':'Women’s'} ${p.G.name}</small></span><span class="num">${money(p.price)}</span></a>`).join('')}</div>${q&&hits.length>24?`<p class="note">${hits.length-24} more. Add a word like “men” or “hoodie” to narrow it down.</p>`:''}`
    :`<p style="color:var(--smoke);margin:0">Nothing matches “${esc(q)}”. Try “hoodie”, “crop top” or “salary”.</p>`);
 }
