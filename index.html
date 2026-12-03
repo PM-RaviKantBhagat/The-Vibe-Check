@@ -2,164 +2,609 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4efe6"><meta name="description" content="The Vibe Check — good outfits for questionable decisions. Independent graphic streetwear.">
-<title>The Vibe Check — Wear Your Mood.</title>
+<meta name="theme-color" content="#0C0B0A">
+<meta name="description" content="The Vibe Check: premium oversized streetwear. Anime, mythology and desi humour, printed on heavyweight black tees. Good outfits for questionable decisions.">
+<title>The Vibe Check · Good outfits for questionable decisions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-wdth.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/japan-men-card.webp">
 <style>
-:root{--paper:#f4efe6;--ink:#171615;--red:#ed382f;--muted:#827d75;--line:#d9d2c8;--yellow:#e8ff59;--serif:Georgia,serif;--mono:'DM Mono',monospace;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}button,a{font:inherit}button{cursor:pointer}.announcement{height:36px;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}.announcement b{color:var(--yellow);margin-right:14px}.nav{height:92px;padding:0 4.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,239,230,.96);backdrop-filter:blur(12px);z-index:20}.navlinks,.navtools{display:flex;gap:30px;align-items:center}.nav a,.nav button{color:var(--ink);text-decoration:none;font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:none;border:0;padding:8px 0}.navtools{justify-content:flex-end;gap:22px}.logo{text-align:center;text-decoration:none;color:var(--ink);font-weight:900;font-size:32px;letter-spacing:-2px;line-height:1}.logo span{color:var(--red)}.logo small{display:block;font:9px var(--mono);letter-spacing:.32em;margin-top:10px}.nav{position:sticky}.navlinks{height:100%}.men-trigger{height:100%;display:flex;align-items:center}.mega-menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 30px #17161518;padding:30px 5% 36px;z-index:25;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;max-height:calc(100vh - 130px);overflow:auto}.mega-menu.open{display:grid}.mega-col h3{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid var(--line)}.mega-col h3 small{display:block;font:10px var(--mono);color:var(--red);margin-top:5px}.mega-col a{display:block;text-transform:none;letter-spacing:0;font:12px/1.45 var(--sans);padding:5px 0;color:#514c46}.mega-col a:hover{color:var(--red)}.mega-col .mega-feature{font-weight:800;color:var(--ink)}.mega-mobile-head{display:none}.bagcount{background:var(--red);color:white;border-radius:50%;width:27px;height:27px;display:inline-grid;place-items:center;margin-left:8px;font:11px var(--mono)}
-.hero{min-height:480px;display:grid;grid-template-columns:1fr 1.02fr;background:#f8dfca;overflow:hidden;position:relative}.hero-copy{padding:70px 7.5% 55px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;z-index:2;background:linear-gradient(90deg,#f8dfca 80%,rgba(248,223,202,0))}.dropstamp{font:italic 700 14px var(--mono);border:2px solid var(--red);color:var(--red);padding:7px 14px;transform:rotate(-5deg);margin-bottom:20px}.hero h1{font:clamp(54px,7.2vw,108px)/.82 'Permanent Marker',cursive;letter-spacing:-.055em;margin:0 0 24px;text-transform:uppercase;max-width:650px}.hero h1 em{color:var(--red);font-style:normal}.hero p{font-size:clamp(16px,1.4vw,21px);font-weight:800;margin:0 0 28px}.cta{border:0;background:var(--red);color:white;padding:16px 24px;font-weight:800;border-radius:5px;box-shadow:4px 4px 0 var(--ink);transition:.2s}.cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.hero-art{position:relative;min-height:480px;background:#c92c27;overflow:hidden}.hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;mix-blend-mode:multiply;opacity:.93}.hero-art:after{content:'MAIN CHARACTER\A ENERGY';white-space:pre;position:absolute;right:5%;bottom:7%;font:clamp(22px,3vw,42px)/.95 'Permanent Marker';color:#fff2df;text-align:right;transform:rotate(-5deg);text-shadow:3px 3px #171615}.scribble{position:absolute;top:10%;left:4%;font:44px 'Permanent Marker';color:var(--yellow);transform:rotate(-12deg);z-index:1}
-.ticker{background:var(--ink);color:#f4efe6;overflow:hidden;white-space:nowrap;padding:17px 0;font:500 14px var(--mono);letter-spacing:.14em}.ticker-track{display:inline-block;animation:marquee 32s linear infinite}.ticker i{color:var(--red);font-style:normal;margin:0 34px}@keyframes marquee{to{transform:translateX(-50%)}}
-.section{padding:76px 5%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--red);text-transform:uppercase}.section h2{font-size:clamp(34px,5vw,58px);line-height:.95;letter-spacing:-.06em;margin:10px 0 0;font-weight:900}.textlink{font:12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:5px}
-.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.mood{min-height:245px;position:relative;overflow:hidden;background:#d7c8b7;color:white;text-decoration:none}.mood img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:brightness(.72)}.mood:hover img{transform:scale(1.06)}.mood span{position:absolute;left:17px;bottom:17px;font:clamp(18px,2vw,25px)/.95 'Permanent Marker';text-shadow:1px 2px 3px #000}.mood small{display:block;font:10px var(--mono);letter-spacing:.12em;margin-bottom:8px;color:var(--yellow)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{min-width:0}.product-image{position:relative;background:#e7e0d5;aspect-ratio: .79;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.product:hover .product-image img{transform:scale(1.04)}.tag{position:absolute;top:12px;left:12px;background:var(--yellow);padding:6px 8px;font:10px var(--mono);text-transform:uppercase}.heart{position:absolute;right:12px;top:10px;border:0;background:#f4efe6;border-radius:50%;width:34px;height:34px;font-size:18px}.quickadd{position:absolute;bottom:0;left:0;width:100%;border:0;background:rgba(23,22,21,.93);color:white;padding:13px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;transform:translateY(100%);transition:.25s}.product:hover .quickadd{transform:translateY(0)}.product-meta{padding:12px 2px}.product-meta h3{font-size:14px;margin:0 0 7px;font-weight:700}.product-meta p{font:11px var(--mono);color:var(--muted);margin:0 0 8px}.price{font-size:14px;font-weight:800}.price del{color:#999;font-weight:400;margin-left:6px;font-size:12px}.rating{float:right;font:10px var(--mono);color:#5e5b55}
-.manifesto{background:var(--red);color:#fff1e4;padding:75px 8%;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}.manifesto h2{font:clamp(40px,6vw,76px)/.92 'Permanent Marker';margin:12px 0}.manifesto p{font-size:16px;line-height:1.7;max-width:470px}.manifesto .scribbletext{font:12px var(--mono);letter-spacing:.2em;color:var(--yellow)}.checklist{border:2px solid #fff1e4;padding:26px 30px;transform:rotate(2deg);max-width:380px;background:#f8e9d6;color:var(--ink);box-shadow:9px 9px 0 var(--ink)}.checklist h3{font:27px 'Permanent Marker';margin:0 0 18px}.checklist div{font:16px 'Permanent Marker';padding:9px 0;border-bottom:1px solid #c9b9a5}.checklist div:before{content:'✓';color:var(--red);font-weight:bold;font-size:23px;margin-right:13px}
-.newsletter{padding:76px 5%;text-align:center}.newsletter h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.06em;margin:12px}.newsletter p{color:var(--muted)}.signup{display:flex;max-width:470px;margin:24px auto 0;border-bottom:2px solid var(--ink)}.signup input{flex:1;min-width:0;background:transparent;border:0;padding:15px;font:13px var(--mono);outline:0}.signup button{border:0;background:var(--ink);color:white;padding:0 20px;font:11px var(--mono);letter-spacing:.1em}
-footer{background:var(--ink);color:var(--paper);padding:50px 5% 25px}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.footerlogo{font-size:29px;font-weight:900;letter-spacing:-2px}.footerlogo span{color:var(--red)}footer p,footer a{color:#bdb7ae;font:12px/2 var(--mono);text-decoration:none}footer h4{font:11px var(--mono);letter-spacing:.15em;color:var(--red)}.copyright{border-top:1px solid #45413d;margin-top:35px;padding-top:20px;color:#8d8881;font:10px var(--mono)}
-.drawer-backdrop{position:fixed;inset:0;background:#0007;z-index:40;opacity:0;pointer-events:none;transition:.25s}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(430px,100%);background:var(--paper);z-index:41;padding:25px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.drawer.open{transform:none}.drawer-backdrop.open{opacity:1;pointer-events:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h2{font-size:25px;margin:0}.close{border:0;background:none;font-size:25px}.cartitems{overflow:auto;flex:1}.cartrow{display:grid;grid-template-columns:82px 1fr auto;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}.cartrow img{width:82px;height:100px;object-fit:cover}.cartrow h4{margin:3px 0 7px;font-size:13px}.cartrow small{font:10px var(--mono);color:var(--muted)}.qty{display:flex;gap:10px;align-items:center;margin-top:10px}.qty button{border:1px solid var(--line);background:transparent;width:24px;height:24px}.cartfoot{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px}.full{width:100%}.empty{text-align:center;margin:auto;color:var(--muted);font:12px var(--mono);line-height:2}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:13px 20px;font:12px var(--mono);z-index:60;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.nav{padding:0 4%;height:78px}.navlinks{gap:14px}.navlinks a:nth-child(6),.navlinks a:nth-child(8){display:none}.mega-menu{grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 4%;gap:20px}.navtools{gap:12px}.navtools button:first-child{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:55px 7% 35px;background:#f8dfca}.hero-art{min-height:290px}.moods{grid-template-columns:repeat(3,1fr)}.mood:nth-child(n+4){display:none}.products{grid-template-columns:repeat(2,1fr)}.manifesto{grid-template-columns:1fr}.checklist{margin:0 auto}.footergrid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.announcement{font-size:9px;letter-spacing:.06em}.nav{height:70px;grid-template-columns:1fr auto 1fr}.navlinks a{font-size:9px}.navlinks{gap:8px}.navlinks a:nth-child(6),.navlinks a:nth-child(8){display:none}.navlinks a{font-size:9px}.mega-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:20px 5%;max-height:calc(100dvh - 105px)}.mega-col a{font-size:11px;padding:4px 0}.mega-col h3{font-size:11px}.logo{font-size:23px}.logo small{font-size:7px}.navtools{gap:8px}.navtools button{font-size:10px}.hero h1{font-size:58px}.hero-art{min-height:230px}.section{padding:52px 5%}.section-head{align-items:start;gap:15px}.section h2{font-size:39px}.moods{grid-template-columns:repeat(2,1fr)}.mood{min-height:185px}.mood:nth-child(3){display:none}.products{gap:10px}.product-meta h3{font-size:12px}.quickadd{transform:none;padding:10px}.manifesto{padding:55px 7%}.footergrid{grid-template-columns:1fr 1fr;gap:20px}.footergrid>div:first-child{grid-column:1/-1}}
+@font-face{font-family:'Archivo';src:url('assets/fonts/archivo-wdth.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --sumi:#0C0B0A;--ash:#161412;--ash2:#1F1C19;--line:#2C2824;
+  --bone:#EEE7DA;--smoke:#9A9185;--sun:#E0442C;--saffron:#E88A2E;
+  --f:'Archivo',system-ui,sans-serif;--jp:'Noto Serif JP',serif;--dev:'Tiro Devanagari Hindi',serif;
+  --gut:clamp(16px,3.2vw,40px);--max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--sumi);color:var(--bone);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.wrap{width:min(var(--max),100% - var(--gut)*2);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.display{font-weight:800;font-stretch:68%;letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:2px;border:1px solid var(--bone);background:var(--bone);color:var(--sumi);font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--sun);border-color:var(--sun);color:var(--bone)}
+.btn.line{background:transparent;color:var(--bone);border-color:#ffffff40}
+.btn.line:hover{border-color:var(--bone);background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{color:var(--bone);font-weight:600;text-decoration:none;border-bottom:1px solid var(--sun);padding-bottom:2px}
 
-/* DROP 002 storefront art direction */
-body{background:#f1eee8;color:#111}
-.utility-bar{height:36px;background:#090909;color:#f7f7f7;display:flex;align-items:center;justify-content:space-between;padding:0 5%;font:12px var(--sans);border-bottom:1px solid #292929}
-.utility-bar strong{font-weight:600;letter-spacing:.01em}
-.store-nav{height:64px;background:#090909;color:#fff;border-bottom:1px solid #292929;padding:0 5%;grid-template-columns:1fr auto 1fr;z-index:30}
-.store-nav .logo{justify-self:start;color:#fff;font-size:31px;letter-spacing:-1.8px;white-space:nowrap}
-.logo-mark{display:block;width:54px;height:7px;background:var(--red);border-radius:100%;transform:rotate(-8deg);margin:1px 0 0 64px}
-.store-links{gap:30px;justify-content:center}
-.store-nav .navlinks a,.store-nav .navtools button{color:#f8f8f8;font:14px var(--sans);letter-spacing:0;text-transform:none}
-.store-links a{height:64px;display:flex;align-items:center;position:relative}
-.store-links a.active:after{content:"";position:absolute;bottom:12px;left:0;right:0;height:2px;background:var(--red)}
-.store-tools{gap:22px}.store-tools button{font-size:25px!important;line-height:1}
-.new-pill{background:#e51f2a;color:white;border-radius:12px;padding:3px 9px;font:10px var(--sans);margin-left:7px}
-.store-nav .bagcount{position:relative;top:-10px;left:-5px;width:19px;height:19px;font:10px var(--sans);margin:0;background:#e51f2a}
-.shop-menu{display:none;position:absolute;z-index:35;top:100px;left:35%;background:#101010;color:white;padding:18px 22px;gap:16px;align-items:center;box-shadow:0 12px 28px #0005}
-.shop-menu.open{display:flex}.shop-menu span{font:10px var(--mono);letter-spacing:.15em;color:#aaa}.shop-menu button{border:1px solid #555;background:transparent;color:white;padding:10px 18px;font:12px var(--mono)}
-.drop-hero{height:386px;position:relative;overflow:hidden;background:#171019;color:white;display:flex;align-items:center;padding:40px 5%}
-.drop-hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,12,.97) 0%,rgba(8,7,12,.88) 29%,rgba(8,7,12,.25) 68%,rgba(8,7,12,.05) 100%),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2000&q=90') center 36%/cover no-repeat;transform:scale(1.01)}
-.drop-hero-copy{position:relative;z-index:1;max-width:660px}
-.hero-kicker{font:700 14px var(--mono);letter-spacing:.32em;margin-bottom:10px}
-.drop-hero h1{font:900 clamp(58px,6vw,82px)/.95 var(--sans);letter-spacing:-.055em;margin:0 0 10px;color:#fff}
-.hero-subtitle{font:clamp(20px,2vw,25px) var(--sans);margin:0 0 18px}
-.hero-collections{font:14px var(--sans);margin:0 0 28px;white-space:nowrap}
-.hero-actions{display:flex;gap:16px}
-.hero-primary,.hero-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:15px 25px;border-radius:7px;font:700 14px var(--sans)}
-.hero-primary{background:#e5222b;color:#fff}.hero-secondary{border:1px solid #fff;color:#fff;min-width:142px}
-.ticker{display:none}
-.section{padding:25px 4.7% 34px}
-#moods{background:#e9e6e0;background-image:radial-gradient(ellipse at 15% 20%,#c7c1bc55 0 1px,transparent 2px),radial-gradient(ellipse at 75% 60%,#bcb5ae44 0 1px,transparent 2px),linear-gradient(135deg,#e4e0d9,#f3f0e9 48%,#ddd9d1)}
-.section-head{margin-bottom:22px;align-items:center}
-.section h2{font-size:25px;letter-spacing:-.035em;margin:0;color:#101010}
-.eyebrow{display:none}
-.textlink{color:#df252b;border:0;font:13px var(--sans);letter-spacing:0;text-transform:none}
-.moods{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.mood{height:182px;min-height:182px;border-radius:14px;box-shadow:0 5px 12px #0003;border:1px solid #ffffff60}
-.mood img{filter:brightness(.76)}
-.mood span{left:15px;bottom:14px;font:700 17px var(--sans);line-height:1.2}
-.mood small{font:10px var(--mono);color:#f6e7c7}
-#shop{padding-top:8px;background:#e9e6e0;background-image:linear-gradient(135deg,#e4e0d9,#f3f0e9 48%,#ddd9d1)}
-#shop .section-head{margin-bottom:17px}
-.products{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.product-image{aspect-ratio:.82;border-radius:14px;background:#f7f6f3;border:1px solid #dedbd5}
-.product-image img{object-fit:cover}
-.tag{background:#e5222b;color:white;border-radius:14px;top:10px;right:12px;left:auto;font:10px var(--sans);padding:5px 10px}
-.heart{background:transparent;top:43px;right:12px}
-.product-meta{padding:10px 4px}.product-meta h3{font-size:13px}.product-meta p{font-size:10px}
-.manifesto{background:#111;color:#f5f0e8}
-@media(max-width:1000px){.store-links{gap:14px}.store-nav .navlinks a{font-size:12px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.mood:nth-child(n+4){display:none}}
-.mobile-menu{display:none;position:absolute;top:100px;left:0;right:0;z-index:34;background:#0b0b0b;color:#fff;padding:14px 5% 20px;border-top:1px solid #333;box-shadow:0 16px 28px #0005}.mobile-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.mobile-menu a,.mobile-menu button{display:block;text-align:left;padding:14px 4px;border:0;border-bottom:1px solid #292929;background:none;color:#fff;text-decoration:none;font:13px var(--sans)}.mobile-menu-trigger{display:none!important}
-@media(max-width:700px){.mobile-menu-trigger{display:inline-block!important}.utility-bar{padding:0 3%;font-size:9px}.utility-bar span:last-child{display:none}.store-nav{height:65px;grid-template-columns:1fr auto}.store-nav .logo{font-size:25px}.store-links{display:none}.store-tools{gap:13px}.shop-menu{top:101px;left:5%;right:5%;justify-content:center}.drop-hero{height:410px;padding:28px 6%;align-items:flex-end}.drop-hero-bg{background-image:linear-gradient(0deg,rgba(7,6,10,.98) 0%,rgba(7,6,10,.78) 55%,rgba(7,6,10,.08) 100%),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85');background-position:center}.drop-hero-copy{padding-bottom:8px}.drop-hero h1{font-size:54px}.hero-collections{white-space:normal;line-height:1.6;font-size:12px}.hero-subtitle{font-size:19px}.hero-actions{gap:10px}.hero-primary,.hero-secondary{padding:13px 16px;font-size:12px}.section{padding:22px 4%}.section h2{font-size:21px}.moods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mood{height:160px;min-height:160px}.mood:nth-child(n+4){display:block}.mood span{font-size:14px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-meta h3{font-size:12px}}
+/* header */
+.strip{background:var(--sun);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:8px var(--gut)}
+.hdr{position:sticky;top:0;z-index:30;background:#0c0b0ae6;backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:68px;gap:32px}
+.logo{text-decoration:none;font-weight:800;font-stretch:62%;font-size:28px;letter-spacing:-.01em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.logo i{font-style:normal;color:var(--sun)}
+.menu{display:flex;gap:28px;justify-content:center}
+.menu a{text-decoration:none;font-size:14px;font-weight:500;color:#d8d0c3;padding:8px 0;position:relative}
+.menu a:hover,.menu a[aria-current]{color:#fff}
+.menu a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--sun);transition:right .25s}
+.menu a:hover:after{right:0}
+.tools{display:flex;gap:6px;align-items:center}
+.tool{height:40px;padding:0 12px;background:none;border:0;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;color:#d8d0c3}
+.tool:hover{color:#fff}
+.badge{min-width:20px;height:20px;border-radius:10px;background:var(--sun);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px}
+.burger{display:none}
+.mnav{display:none;border-top:1px solid var(--line)}
+.mnav.open{display:block}
+.mnav a{display:block;padding:16px var(--gut);text-decoration:none;border-bottom:1px solid var(--line);font-weight:500}
 
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,88px) 0}
+.kanji{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font:700 clamp(320px,42vw,640px)/1 var(--jp);color:var(--sun);opacity:.08;pointer-events:none;user-select:none}
+.hero-copy{position:relative;z-index:2}
+.drop{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--saffron);margin-bottom:22px}
+.drop:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #e0442c33}
+.hero h1{font-size:clamp(54px,7.4vw,112px);margin:0}
+.hero h1 span{display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.hero p.lede{font-size:18px;color:#cfc7ba;max-width:40ch;margin:26px 0 34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-shots{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
+.shot{position:relative;margin:0;text-decoration:none;display:block;overflow:hidden;border-radius:2px;background:var(--ash)}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+.shot:nth-child(2){margin-top:clamp(40px,7vw,110px)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,#0c0b0ae0);display:flex;justify-content:space-between;align-items:end;gap:8px;font-size:14px}
+.shot figcaption b{font-weight:700;font-size:15px}
+.shot figcaption span{color:#d8d0c3}
+
+/* trust */
+.trust{border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust li{padding:20px 16px;font-size:14px;color:#cfc7ba;text-align:center;border-left:1px solid var(--line)}
+.trust li:first-child{border-left:0}
+.trust b{display:block;color:var(--bone);font-weight:700;font-size:15px;margin-bottom:2px}
+
+/* sections */
+.sec{padding:clamp(64px,8vw,112px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(40px,5.4vw,76px);margin:0}
+.sec-head p{margin:0;color:var(--smoke);max-width:42ch}
+
+/* worlds */
+.worlds{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.world{position:relative;display:block;text-decoration:none;overflow:hidden;background:var(--ash);min-height:460px;border-radius:2px}
+.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.world:hover img{transform:scale(1.04)}
+.world .veil{position:absolute;inset:0;background:linear-gradient(180deg,#0c0b0a10 30%,#0c0b0af0)}
+.world .txt{position:absolute;left:24px;right:24px;bottom:22px}
+.world .glyph{font:700 44px/1 var(--jp);color:var(--sun);margin-bottom:10px}
+.world .glyph.dev{font:400 42px/1.1 var(--dev);color:var(--saffron)}
+.world h3{font-size:clamp(32px,3vw,44px);margin:0 0 8px}
+.world p{margin:0;color:#d8d0c3;font-size:15px;max-width:34ch}
+.world .go{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;border-bottom:1px solid currentColor}
+.world.cat{background:radial-gradient(circle at 50% 38%,#2a2420 0,#141210 70%)}
+.world.cat img{object-fit:contain;padding:30px 30px 150px;inset:0}
+.soon{margin-top:16px;border:1px solid var(--line);padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.soon p{margin:0;color:#cfc7ba}
+.soon p b{color:var(--bone)}
+.soon ul{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.soon li{border:1px solid #ffffff26;padding:7px 14px;font-size:14px;border-radius:99px;color:#d8d0c3}
+
+/* product detail (spotlight + modal share this) */
+.pdp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.gallery{display:grid;grid-template-columns:84px 1fr;gap:14px}
+.thumbs{display:flex;flex-direction:column;gap:10px;height:0;min-height:100%;overflow-y:auto;scrollbar-width:none}
+.thumbs button{padding:0;border:1px solid transparent;background:var(--ash);border-radius:2px;overflow:hidden;opacity:.6;transition:opacity .2s}
+.thumbs button[aria-pressed=true]{opacity:1;border-color:var(--bone)}
+.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.stage{background:var(--ash);border-radius:2px;overflow:hidden;position:relative}
+.stage img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.stage .contain{object-fit:contain;background:radial-gradient(circle at 50% 42%,#dcd7cf,#b9b2a8 80%)}
+.info{position:sticky;top:96px}
+.info .world-tag{font-size:14px;font-weight:600;color:var(--saffron)}
+.info h3{font-size:clamp(38px,4vw,58px);margin:8px 0 14px}
+.info .price{font-size:22px;font-weight:700;margin-bottom:6px}
+.info .tax{font-size:13px;color:var(--smoke);margin-bottom:24px}
+.info .desc{color:#d8d0c3;margin:0 0 26px;max-width:46ch}
+.opt-label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:10px}
+.opt-label span{color:var(--smoke);font-weight:400}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.sizes button{height:48px;border:1px solid #ffffff30;background:transparent;border-radius:2px;font-weight:600}
+.sizes button:hover{border-color:var(--bone)}
+.sizes button[aria-pressed=true]{background:var(--bone);color:var(--sumi);border-color:var(--bone)}
+.hint{font-size:13px;color:var(--smoke);min-height:20px;margin-bottom:14px}
+.hint.err{color:#ff8a73}
+.buy{display:grid;grid-template-columns:1fr;gap:10px}
+.buy .btn{width:100%}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";color:var(--smoke);font-weight:400}
+.acc details[open] summary:after{content:"–"}
+.acc details p{margin:0 0 16px;color:#cfc7ba;font-size:15px}
+
+/* grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{height:40px;padding:0 18px;border:1px solid #ffffff30;background:transparent;border-radius:99px;font-size:14px;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--bone);color:var(--sumi);border-color:var(--bone)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+.card{display:flex;flex-direction:column}
+.card .media{position:relative;display:block;width:100%;padding:0;border:0;background:var(--ash);border-radius:2px;overflow:hidden;aspect-ratio:4/5}
+.card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.card .media img.alt{opacity:0}
+.card:hover .media img.alt{opacity:1}
+.card:hover .media img{transform:scale(1.03)}
+.card .media .flat{object-fit:contain;padding:8% 6%;background:radial-gradient(circle at 50% 42%,#dcd7cf,#b9b2a8 80%)}
+.card .media .flat.light{background:radial-gradient(circle at 50% 42%,#cfc9c0,#a8a197 80%)}
+.card .pill{position:absolute;top:12px;left:12px;z-index:2;background:var(--sumi);color:var(--bone);font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
+.card .quick{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:44px;border:0;background:var(--bone);color:var(--sumi);font-weight:700;font-size:14px;border-radius:2px;transform:translateY(130%);transition:transform .3s}
+.card:hover .quick,.card .quick:focus-visible{transform:none}
+.card .meta{padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.card h3{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card .price{font-weight:700}
+.card .sub{grid-column:1/-1;color:var(--smoke);font-size:14px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;border:1px solid #ffffff40}
+
+/* devlok band */
+.band{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);background:var(--ash)}
+.band .pic{position:relative;min-height:560px}
+.band .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .copy{padding:clamp(40px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.band .dev{font:400 clamp(72px,9vw,136px)/1.05 var(--dev);color:var(--saffron);margin:0 0 6px}
+.band h2{font-size:clamp(34px,4vw,56px);margin:0 0 18px}
+.band p{color:#cfc7ba;max-width:44ch;margin:0 0 14px}
+.band .details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 30px;max-width:420px}
+.band .details img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--sumi)}
+.band .details figure{margin:0}
+.band .details figcaption{font-size:13px;color:var(--smoke);margin-top:6px}
+
+/* vote */
+.votes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vote{border:1px solid var(--line);background:var(--ash);padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:180px;text-align:left;border-radius:2px;transition:border-color .2s}
+.vote:hover{border-color:#ffffff50}
+.vote q{quotes:none;font-weight:800;font-stretch:70%;text-transform:uppercase;font-size:26px;line-height:.95;letter-spacing:-.01em}
+.vote .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:var(--smoke)}
+.vote .row b{color:var(--bone)}
+.vote[aria-pressed=true]{border-color:var(--sun)}
+.vote[aria-pressed=true] .row b{color:var(--sun)}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.story h2{font-size:clamp(46px,6.4vw,96px);margin:0}
+.story p{color:#cfc7ba;margin:0 0 16px;max-width:50ch}
+.story ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.story li{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);font-weight:600}
+.story li span{display:block;color:var(--smoke);font-weight:400;font-size:14px}
+
+/* join + footer */
+.join{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) 0;text-align:center}
+.join h2{font-size:clamp(40px,5vw,72px);margin:0 0 12px}
+.join p{color:var(--smoke);margin:0 0 28px}
+.join form{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.join input{flex:1;min-width:0;height:52px;background:transparent;border:1px solid #ffffff40;border-radius:2px;padding:0 18px}
+.join input::placeholder{color:#8e867b}
+footer{border-top:1px solid var(--line);padding:56px 0 28px;color:#b8b0a4;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 12px;color:var(--bone);font-size:14px}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer a:hover{color:#fff}
+.fbrand{font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:44px;line-height:.9;color:var(--bone);margin-bottom:12px}
+.fbrand i{font-style:normal;color:var(--sun)}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#857d72}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:#000000a8;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.bag{position:fixed;top:0;right:0;width:min(440px,100%);height:100dvh;background:var(--ash);border-left:1px solid var(--line);z-index:41;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.bag.open{transform:none}
+.bag-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.bag-head h2{margin:0;font-size:20px}
+.x{width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:var(--bone)}
+.lines{flex:1;overflow:auto;padding:0 24px}
+.line{display:grid;grid-template-columns:80px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line img{width:80px;aspect-ratio:4/5;object-fit:cover;background:var(--sumi)}
+.line h4{margin:0 0 2px;font-size:15px}
+.line small{color:var(--smoke)}
+.qty{display:inline-flex;align-items:center;border:1px solid #ffffff30;margin-top:10px}
+.qty button{width:32px;height:32px;border:0;background:none;font-size:16px}
+.qty span{min-width:24px;text-align:center;font-size:14px}
+.line .rm{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--smoke);font-size:13px;text-decoration:underline}
+.empty{text-align:center;padding:64px 0;color:var(--smoke)}
+.empty p{margin:0 0 18px}
+.bag-foot{padding:20px 24px 24px;border-top:1px solid var(--line)}
+.progress{font-size:13px;color:#cfc7ba;margin-bottom:14px}
+.progress .bar{height:3px;background:var(--line);margin-top:8px}
+.progress .bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.bag-foot .btn{width:100%}
+.modal{position:fixed;inset:0;z-index:42;display:grid;place-items:center;padding:var(--gut);pointer-events:none;opacity:0;transition:opacity .25s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .panel{background:var(--sumi);border:1px solid var(--line);width:min(1100px,100%);max-height:calc(100dvh - 2*var(--gut));overflow:auto;padding:clamp(20px,3vw,36px);position:relative}
+.modal .x{position:absolute;top:10px;right:10px;z-index:3}
+.modal .info{position:static}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--bone);color:var(--sumi);font-weight:600;font-size:14px;padding:12px 20px;border-radius:2px;z-index:60;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1080px){
+  .menu{display:none}.burger{display:inline-flex}.hdr .wrap{grid-template-columns:1fr auto}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .votes{grid-template-columns:repeat(2,1fr)}
+  .worlds{grid-template-columns:1fr 1fr}.world:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .kanji{top:22%;right:-10vw}
+  .pdp{grid-template-columns:1fr}.info{position:static}
+  .band{grid-template-columns:1fr}.band .pic{min-height:0;aspect-ratio:4/5}
+  .story .wrap{grid-template-columns:1fr}
+  .trust ul{grid-template-columns:1fr 1fr}.trust li:nth-child(3){border-left:0}.trust li:nth-child(n+3){border-top:1px solid var(--line)}
+  .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .hdr .wrap{height:60px}.logo{font-size:24px}.tool.search{display:none}
+  .hero h1{font-size:clamp(46px,14vw,64px)}
+  .hero .ctas .btn{flex:1}
+  .shot figcaption{padding:36px 10px 10px;font-size:12px;flex-direction:column;align-items:start;gap:0}
+  .worlds{grid-template-columns:1fr}.world{min-height:400px}
+  .gallery{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2;overflow-x:auto;height:auto;min-height:0}.thumbs button{flex:0 0 64px}
+  .grid{gap:22px 10px}.card h3{font-size:14px}.card .price{font-size:14px}.card .sub{font-size:13px}.card .quick{display:none}
+  .votes{grid-template-columns:1fr 1fr;gap:8px}.vote{min-height:128px;padding:16px 14px 12px}.vote q{font-size:19px}.vote .row{font-size:12px;margin-top:12px}.vote .row>span:first-child{display:none}
+  .story ul{grid-template-columns:1fr}
+  .join form{flex-direction:column}.join input{flex:none}
+  .sizes{grid-template-columns:repeat(5,1fr);gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="utility-bar"><span>♧ Free Shipping Across India</span><strong>🎉 Drop 002 is Live — 5 New Collections</strong><span>♧ Easy Returns　|　Secure Checkout</span></div>
-<header class="nav store-nav">
- <a class="logo" href="#">the vibe check<span class="logo-mark"></span></a>
- <nav class="navlinks store-links">
-  <a class="active" href="#">Home</a>
-  <a href="#shop" onclick="event.preventDefault();toggleShopMenu()">Shop⌄</a>
-  <a href="#men-menu" onclick="event.preventDefault();toggleMenMenu()">Men⌄</a>
-  <a href="#women-menu" onclick="event.preventDefault();toggleWomenMenu()">Women⌄</a>
-  <a href="#moods">Collections⌄</a>
-  <a href="#drop001" onclick="notify('Drop 001 collection coming soon.')">Drop 001</a>
-  <a href="#moods">Drop 002 <span class="new-pill">New</span></a>
-  <a href="#story">About</a>
- </nav>
- <div class="navtools store-tools">
-  <button class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
-  <button aria-label="Search" onclick="focusSearch()">⌕</button>
-  <button aria-label="Account" onclick="notify('Account sign-in is coming soon.')">♙</button>
-  <button aria-label="Bag" onclick="openCart()">♧ <span class="bagcount" id="bagCount">0</span></button>
- </div>
+<div class="strip">Free shipping across India on orders over ₹1,999. Drop 002 is live.</div>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">The Vibe <i>Check</i></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#shop">Shop all</a>
+      <a href="#japan" onclick="setFilter('japan')">Japan After Dark</a>
+      <a href="#devlok">Devlok</a>
+      <a href="#shop" onclick="setFilter('cat')">Cat Club</a>
+      <a href="#story">Our story</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" onclick="openBag()" aria-label="Open bag">Bag <span class="badge" id="bagCount">0</span></button>
+      <button class="tool burger" id="burger" aria-expanded="false" aria-controls="mnav" onclick="toggleNav()">Menu</button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#shop" onclick="toggleNav(false)">Shop all</a>
+    <a href="#japan" onclick="toggleNav(false);setFilter('japan')">Japan After Dark</a>
+    <a href="#devlok" onclick="toggleNav(false)">Devlok</a>
+    <a href="#shop" onclick="toggleNav(false);setFilter('cat')">Cat Club</a>
+    <a href="#story" onclick="toggleNav(false)">Our story</a>
+  </nav>
 </header>
-<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation"><a href="#drop002" onclick="closeMobileMenu()">Home</a><a href="#shop" onclick="closeMobileMenu()">Shop all</a><a href="#moods" onclick="closeMobileMenu()">Collections</a><button onclick="closeMobileMenu();toggleMenMenu()">Men categories ↗</button><button onclick="closeMobileMenu();toggleWomenMenu()">Women categories ↗</button><a href="#story" onclick="closeMobileMenu()">Our story</a></nav>
-<div class="shop-menu" id="shop-menu"><span>SHOP BY</span><button onclick="toggleShopMenu();toggleMenMenu()">MEN ↗</button><button onclick="toggleShopMenu();toggleWomenMenu()">WOMEN ↗</button></div>
-<div class="mega-menu" id="men-menu" aria-label="Men shopping categories">
- <div class="mega-col"><h3>Topwear</h3><a href="#shop" class="mega-feature" onclick="selectMenCategory('All Topwear')">All Topwear</a><a href="#shop" class="" onclick="selectMenCategory('All T-Shirts')">All T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('All Shirts')">All Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectMenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectMenCategory('Jackets')">Jackets</a><a href="#shop" class="" onclick="selectMenCategory('Sweaters')">Sweaters</a><a href="#shop" class="" onclick="selectMenCategory('Polo T-Shirts')">Polo T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Oversized T-shirts')">Oversized T-shirts</a><a href="#shop" class="" onclick="selectMenCategory('Classic Fit T-shirts')">Classic Fit T-shirts</a><a href="#shop" class="" onclick="selectMenCategory('Half Sleeve T-Shirts')">Half Sleeve T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Printed T-Shirts')">Printed T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Plain T-Shirts')">Plain T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Vests')">Vests</a><a href="#shop" class="" onclick="selectMenCategory('Plus Size Topwear')">Plus Size Topwear</a><a href="#shop" class="" onclick="selectMenCategory('Customize T-shirts')">Customize T-shirts</a><a href="#shop" class="" onclick="selectMenCategory('Co-ord Sets')">Co-ord Sets</a><a href="#shop" class="" onclick="selectMenCategory('Buy 3 for 1299')">Buy 3 for 1299</a><a href="#shop" class="" onclick="selectMenCategory('Buy 2 for 1199')">Buy 2 for 1199</a><a href="#shop" class="" onclick="selectMenCategory('Full Sleeve T-Shirts')">Full Sleeve T-Shirts</a><a href="#shop" class="" onclick="selectMenCategory('Windcheaters')">Windcheaters</a><a href="#shop" class="" onclick="selectMenCategory('Sweatshirts & Hoodies')">Sweatshirts & Hoodies</a></div>
- <div class="mega-col"><h3>Bottomwear</h3><a href="#shop" class="mega-feature" onclick="selectMenCategory('All Bottomwear')">All Bottomwear</a><a href="#shop" class="" onclick="selectMenCategory('Joggers')">Joggers</a><a href="#shop" class="" onclick="selectMenCategory('Trackpants')">Trackpants</a><a href="#shop" class="" onclick="selectMenCategory('Trousers & Pants')">Trousers & Pants</a><a href="#shop" class="" onclick="selectMenCategory('Jeans')">Jeans</a><a href="#shop" class="" onclick="selectMenCategory('Pajamas')">Pajamas</a><a href="#shop" class="" onclick="selectMenCategory('Shorts')">Shorts</a><a href="#shop" class="" onclick="selectMenCategory('Boxers')">Boxers</a><a href="#shop" class="" onclick="selectMenCategory('Plus Size Bottomwear')">Plus Size Bottomwear</a><a href="#shop" class="" onclick="selectMenCategory('Cargos')">Cargos</a><a href="#shop" class="" onclick="selectMenCategory('Cargo Joggers')">Cargo Joggers</a><a href="#shop" class="" onclick="selectMenCategory('Cargo Pants')">Cargo Pants</a><a href="#shop" class="" onclick="selectMenCategory('Parachute Pants')">Parachute Pants</a><a href="#shop" class="" onclick="selectMenCategory('Baggy Jeans')">Baggy Jeans</a><a href="#shop" class="" onclick="selectMenCategory('Straight Fit Jeans')">Straight Fit Jeans</a><a href="#shop" class="" onclick="selectMenCategory('Baggy Pants')">Baggy Pants</a><a href="#shop" class="" onclick="selectMenCategory('Co-ord Sets')">Co-ord Sets</a></div>
- <div class="mega-col"><h3>Winterwear</h3><a href="#shop" class="mega-feature" onclick="selectMenCategory('All Winterwear')">All Winterwear</a><a href="#shop" class="" onclick="selectMenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectMenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectMenCategory('Jackets')">Jackets</a><a href="#shop" class="" onclick="selectMenCategory('Sweaters')">Sweaters</a><a href="#shop" class="" onclick="selectMenCategory('Windcheaters')">Windcheaters</a><a href="#shop" class="" onclick="selectMenCategory('Co-ord Sets')">Co-ord Sets</a><a href="#shop" class="" onclick="selectMenCategory('Sweatshirts & Hoodies')">Sweatshirts & Hoodies</a></div>
- <div class="mega-col"><h3>Plus Size</h3><a href="#shop" class="mega-feature" onclick="selectMenCategory('Plus Size')">Plus Size</a><a href="#shop" class="" onclick="selectMenCategory('All Plus-size')">All Plus-size</a><a href="#shop" class="" onclick="selectMenCategory('All Topwear')">All Topwear</a><a href="#shop" class="" onclick="selectMenCategory('All Bottomwear')">All Bottomwear</a><a href="#shop" class="" onclick="selectMenCategory('All T-shirts')">All T-shirts</a><a href="#shop" class="" onclick="selectMenCategory('Joggers')">Joggers</a><a href="#shop" class="" onclick="selectMenCategory('Pants & Trousers')">Pants & Trousers</a><a href="#shop" class="" onclick="selectMenCategory('Jeans')">Jeans</a><a href="#shop" class="" onclick="selectMenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectMenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectMenCategory('Jackets')">Jackets</a></div>
- <div class="mega-col"><h3>Innerwear & Loungewear</h3><a href="#shop" class="mega-feature" onclick="selectMenCategory('All Loungewear')">All Loungewear</a><a href="#shop" class="" onclick="selectMenCategory('Vests')">Vests</a><a href="#shop" class="" onclick="selectMenCategory('Joggers')">Joggers</a><a href="#shop" class="" onclick="selectMenCategory('Trackpants')">Trackpants</a><a href="#shop" class="" onclick="selectMenCategory('Pajamas')">Pajamas</a><a href="#shop" class="" onclick="selectMenCategory('Shorts')">Shorts</a><a href="#shop" class="" onclick="selectMenCategory('Boxers')">Boxers</a></div>
-</div>
-<div class="mega-menu" id="women-menu" aria-label="Women shopping categories"><div class="mega-col"><h3>Topwear</h3><a href="#shop" class="mega-feature" onclick="selectWomenCategory('All Topwear')">All Topwear</a><a href="#shop" class="" onclick="selectWomenCategory('All T-Shirts')">All T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Oversized T-Shirts')">Oversized T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Boyfriend T-Shirts')">Boyfriend T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectWomenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectWomenCategory('Jackets')">Jackets</a><a href="#shop" class="" onclick="selectWomenCategory('Sweaters')">Sweaters</a><a href="#shop" class="" onclick="selectWomenCategory('Classic Fit T-Shirts')">Classic Fit T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('All Shirts')">All Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Half Sleeves T-Shirts')">Half Sleeves T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Printed T-Shirts')">Printed T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Plain T-Shirts')">Plain T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Plus Size Topwear')">Plus Size Topwear</a><a href="#shop" class="" onclick="selectWomenCategory('Customize T-shirts')">Customize T-shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Fashion Tops')">Fashion Tops</a><a href="#shop" class="" onclick="selectWomenCategory('Dresses')">Dresses</a><a href="#shop" class="" onclick="selectWomenCategory('Co-ord Sets')">Co-ord Sets</a><a href="#shop" class="" onclick="selectWomenCategory('Buy 3 for 1299')">Buy 3 for 1299</a><a href="#shop" class="" onclick="selectWomenCategory('Buy 2 for 1099')">Buy 2 for 1099</a><a href="#shop" class="" onclick="selectWomenCategory('Full Sleeve T-Shirts')">Full Sleeve T-Shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Windcheaters')">Windcheaters</a><a href="#shop" class="" onclick="selectWomenCategory('Sweatshirts & Hoodies')">Sweatshirts & Hoodies</a></div><div class="mega-col"><h3>Bottomwear</h3><a href="#shop" class="mega-feature" onclick="selectWomenCategory('All Bottomwear')">All Bottomwear</a><a href="#shop" class="" onclick="selectWomenCategory('Joggers')">Joggers</a><a href="#shop" class="" onclick="selectWomenCategory('Trackpants')">Trackpants</a><a href="#shop" class="" onclick="selectWomenCategory('Trousers & Pants')">Trousers & Pants</a><a href="#shop" class="" onclick="selectWomenCategory('Jeans')">Jeans</a><a href="#shop" class="" onclick="selectWomenCategory('Pajamas')">Pajamas</a><a href="#shop" class="" onclick="selectWomenCategory('Shorts')">Shorts</a><a href="#shop" class="" onclick="selectWomenCategory('Plus Size Bottomwear')">Plus Size Bottomwear</a><a href="#shop" class="" onclick="selectWomenCategory('Cargos')">Cargos</a><a href="#shop" class="" onclick="selectWomenCategory('Cargo Joggers')">Cargo Joggers</a><a href="#shop" class="" onclick="selectWomenCategory('Cargo Pants')">Cargo Pants</a><a href="#shop" class="" onclick="selectWomenCategory('Parachute pants')">Parachute pants</a><a href="#shop" class="" onclick="selectWomenCategory('Korean Pants')">Korean Pants</a><a href="#shop" class="" onclick="selectWomenCategory('Wide Leg Jeans')">Wide Leg Jeans</a><a href="#shop" class="" onclick="selectWomenCategory('Baggy Jeans')">Baggy Jeans</a><a href="#shop" class="" onclick="selectWomenCategory('Straight Fit Jeans')">Straight Fit Jeans</a><a href="#shop" class="" onclick="selectWomenCategory('Co-ord Sets')">Co-ord Sets</a></div><div class="mega-col"><h3>Winterwear</h3><a href="#shop" class="mega-feature" onclick="selectWomenCategory('All Winterwear')">All Winterwear</a><a href="#shop" class="" onclick="selectWomenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectWomenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectWomenCategory('Jackets')">Jackets</a><a href="#shop" class="" onclick="selectWomenCategory('Sweaters')">Sweaters</a><a href="#shop" class="" onclick="selectWomenCategory('Windcheaters')">Windcheaters</a><a href="#shop" class="" onclick="selectWomenCategory('Co-ord Sets')">Co-ord Sets</a><a href="#shop" class="" onclick="selectWomenCategory('Sweatshirts & Hoodies')">Sweatshirts & Hoodies</a></div><div class="mega-col"><h3>Plus Size</h3><a href="#shop" class="mega-feature" onclick="selectWomenCategory('Plus Size')">Plus Size</a><a href="#shop" class="" onclick="selectWomenCategory('All Plus-Size')">All Plus-Size</a><a href="#shop" class="" onclick="selectWomenCategory('All Topwear')">All Topwear</a><a href="#shop" class="" onclick="selectWomenCategory('All Bottomwear')">All Bottomwear</a><a href="#shop" class="" onclick="selectWomenCategory('All T-shirts')">All T-shirts</a><a href="#shop" class="" onclick="selectWomenCategory('Joggers')">Joggers</a><a href="#shop" class="" onclick="selectWomenCategory('Pants & Trousers')">Pants & Trousers</a><a href="#shop" class="" onclick="selectWomenCategory('Dresses')">Dresses</a><a href="#shop" class="" onclick="selectWomenCategory('Hoodies')">Hoodies</a><a href="#shop" class="" onclick="selectWomenCategory('Sweatshirts')">Sweatshirts</a><a href="#shop" class="" onclick="selectWomenCategory('Jackets')">Jackets</a></div></div>
-<main>
-<section class="drop-hero" id="drop002">
- <div class="drop-hero-bg"></div><div class="drop-hero-copy">
-  <div class="hero-kicker">THE VIBE CHECK</div><h1>DROP 002</h1>
-  <p class="hero-subtitle">Five new worlds. Same vibe.</p>
-  <p class="hero-collections">Japan After Dark　|　Devlok　|　Lost Civilisations　|　Gods of Olympus　|　Valhalla Rising</p>
-  <div class="hero-actions"><a class="hero-primary" href="#moods">Explore Drop 002　→</a><a class="hero-secondary" href="#shop">Shop All</a></div>
- </div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="kanji" aria-hidden="true">夜</div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="drop">Drop 002, out now</div>
+      <h1 class="display"><span>Myths,</span><span>monsters</span><span class="o">and main</span><span>characters.</span></h1>
+      <p class="lede">Oversized heavyweight tees with original artwork. Ronin under a red sun, Hanuman over Lanka, and one cat who has completely given up.</p>
+      <div class="ctas">
+        <a class="btn" href="#shop">Shop Drop 002</a>
+        <a class="btn line" href="#worlds">Explore the worlds</a>
+      </div>
+    </div>
+    <div class="hero-shots">
+      <a class="shot" href="#japan" onclick="pickImg('ronin',0)"><figure style="margin:0">
+        <img src="assets/japan-men-card.webp" width="800" height="1000" alt="Model wearing the Ronin oversized tee from Japan After Dark" fetchpriority="high">
+        <figcaption><b>Ronin, Japan After Dark</b><span>₹1,499</span></figcaption></figure></a>
+      <a class="shot" href="#devlok"><figure style="margin:0">
+        <img src="assets/devlok-women-card.webp" width="498" height="953" style="object-position:50% 12%" alt="Model wearing the Hanuman oversized tee from Devlok">
+        <figcaption><b>Hanuman, Devlok</b><span>₹1,499</span></figcaption></figure></a>
+    </div>
+  </div>
 </section>
-<section class="section" id="moods"><div class="section-head"><div><div class="eyebrow">FIVE WORLDS. FIVE STORIES.</div><h2>Explore the Collections</h2></div><a class="textlink" href="#moods">View All Collections　→</a></div>
-<div class="moods">
-<a class="mood" href="#shop" onclick="filterMood('Japan After Dark')"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=90" alt="Japan at night"><span><small>01 / AFTER HOURS</small>Japan After Dark ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Devlok')"><img src="https://images.unsplash.com/photo-1604608672516-7e4f7f6f0a5d?auto=format&fit=crop&w=900&q=90" alt="Mythic temple imagery"><span><small>02 / ROOTED IN MYTH</small>Devlok ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Lost Civilisations')"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=90" alt="Ancient pyramids"><span><small>03 / ANCIENT ENERGY</small>Lost Civilisations ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Gods of Olympus')"><img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=900&q=90" alt="Classical Greek sculpture"><span><small>04 / DIVINE CHAOS</small>Gods of Olympus ↗</span></a>
-<a class="mood" href="#shop" onclick="filterMood('Valhalla Rising')"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=650&q=80" alt=""><span><small>05 / NORTH OF NORMAL</small>Valhalla Rising ↗</span></a>
-</div></section>
-<section class="section" id="shop" style="padding-top:15px"><div class="section-head"><div><div class="eyebrow">FRESH FROM THE ART DEPARTMENT</div><h2 id="productHeading">New in Drop 002</h2></div><div style="display:flex;gap:10px;align-items:center"><input id="search" oninput="renderProducts()" placeholder="Find your vibe..." style="width:145px;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px;font:11px var(--mono);outline:0"><select id="sort" onchange="renderProducts()" style="background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px;font:11px var(--mono)"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div class="products" id="products"></div></section>
-<section class="manifesto" id="story"><div><div class="scribbletext">A LITTLE ABOUT OUR VIBE</div><h2>NOT MADE<br>TO FIT IN.</h2><p>For the overthinkers, the night owls, the main characters and the beautifully unfinished plans. The Vibe Check is an independent streetwear label built around moods, moments and the stories we wear.</p><p>Good outfits for questionable decisions. Always.</p></div><div class="checklist"><h3>The Vibe Check Checklist:</h3><div>Overthink everything</div><div>Make wildly specific playlists</div><div>Romanticise the ordinary</div><div>Wear the fit anyway</div></div></section>
-<section class="newsletter"><div class="eyebrow">Letters from the group chat</div><h2>GOOD MOODS. NO SPAM.</h2><p>Get first dibs on drops, restocks and other questionable ideas.</p><form class="signup" onsubmit="event.preventDefault();notify('You’re on the list. See you in your inbox ✳');this.reset()"><input type="email" required placeholder="Your email address"><button>COUNT ME IN →</button></form></section>
+
+<section class="trust" aria-label="Why shop with us">
+  <ul class="wrap">
+    <li><b>Free shipping</b>On orders over ₹1,999</li>
+    <li><b>Easy returns</b>Size swaps without the drama</li>
+    <li><b>Oversized fit</b>Drop shoulder, boxy body</li>
+    <li><b>Original art</b>Drawn for us, printed in India</li>
+  </ul>
+</section>
+
+<!-- WORLDS -->
+<section class="sec" id="worlds">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Pick your world.</h2><p>Every collection is its own story, with its own artwork and its own colours. Wear the one that's literally you.</p></div>
+    <div class="worlds">
+      <a class="world" href="#japan">
+        <img src="assets/japan-detail.webp" width="900" height="990" alt="" loading="lazy">
+        <div class="veil"></div>
+        <div class="txt"><div class="glyph" aria-hidden="true">夜</div><h3 class="display">Japan After Dark</h3><p>Ronin, kitsune masks and koi against a red sun. Front and back print.</p><span class="go">Shop Japan After Dark</span></div>
+      </a>
+      <a class="world" href="#devlok">
+        <img src="assets/devlok-men-card.webp" width="502" height="953" alt="" loading="lazy" style="object-position:50% 8%">
+        <div class="veil"></div>
+        <div class="txt"><div class="glyph dev" aria-hidden="true">देवलोक</div><h3 class="display">Devlok</h3><p>Gods and legends from home, drawn like the anime you grew up on.</p><span class="go">Shop Devlok</span></div>
+      </a>
+      <a class="world cat" href="#shop" onclick="setFilter('cat')">
+        <img src="assets/tumse-shades-art.webp" width="900" height="900" alt="" loading="lazy">
+        <div class="veil" style="background:linear-gradient(180deg,transparent 45%,#0c0b0af0)"></div>
+        <div class="txt"><h3 class="display">Cat Club</h3><p>Tum se na ho payega. Our cat agrees, and he's not even trying.</p><span class="go">Shop Cat Club</span></div>
+      </a>
+    </div>
+    <div class="soon">
+      <p><b>Next worlds in production.</b> Get first access when they drop.</p>
+      <ul><li>Lost Civilisations</li><li>Gods of Olympus</li><li>Valhalla Rising</li></ul>
+      <a class="link" href="#join">Notify me</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT -->
+<section class="sec" id="japan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">The Ronin.</h2><p>Our heaviest-detailed print yet. Kitsune-masked swordsman on the front, a koi rising through the waves on the back.</p></div>
+    <div id="spotlight"></div>
+  </div>
+</section>
+
+<!-- DEVLOK BAND -->
+<section class="band" id="devlok">
+  <div class="pic"><img src="assets/devlok-men-card.webp" width="502" height="953" alt="Model wearing the Hanuman tee in washed black" loading="lazy"></div>
+  <div class="copy">
+    <div class="dev" lang="hi">हनुमान</div>
+    <h2 class="display">Devlok. Strength, worn quietly.</h2>
+    <p>Hanuman looking out over a burning-orange Lanka, painted in the style of the anime posters on your bedroom wall. A small trident on the back neck finishes it.</p>
+    <div class="details">
+      <figure><img src="assets/devlok-detail.webp" width="366" height="213" alt="Close-up of the Hanuman print texture" loading="lazy"><figcaption>Front print detail</figcaption></figure>
+      <figure><img src="assets/devlok-back-flat.webp" width="310" height="303" alt="Back of the tee with a small orange trident" loading="lazy"><figcaption>Trident on the back</figcaption></figure>
+    </div>
+    <div><button class="btn" onclick="openProduct('hanuman')">Shop the Hanuman tee, ₹1,499</button></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display" id="shopTitle">Shop all.</h2>
+      <div class="filters" role="group" aria-label="Filter by world" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- VOTE -->
+<section class="sec" id="vote" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="display">Vote the next print.</h2><p>Desi humour is our next drop. Tap the lines that are literally you. The most-voted ones get artwork first.</p></div>
+    <div class="votes" id="votes"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec story" id="story" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="display">Not another T&#8209;shirt store.</h2>
+    <div>
+      <p>The Vibe Check is an independent streetwear label for people whose personality doesn't fit on a plain tee. Clothes are how we say what mood we're in, what we're into and what we refuse to do today.</p>
+      <p>So every piece starts as original artwork: gods and ancient worlds drawn with Japanese storytelling, internet humour, and characters you'll recognise from your own group chat. Then it goes on a heavyweight oversized fit that looks premium without trying too hard.</p>
+      <ul>
+        <li>Bold<span>Expressive and unapologetic</span></li>
+        <li>Funny<span>Without looking cheap</span></li>
+        <li>Artistic<span>Still easy to wear</span></li>
+        <li>Premium<span>Never stiff or formal</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <h2 class="display">Get the drop first.</h2>
+    <p>New worlds, restocks and early access. One email per drop, no spam.</p>
+    <form onsubmit="event.preventDefault();toast('You’re on the list. See you at the next drop.');this.reset()">
+      <label class="sr" for="email">Email address</label>
+      <input id="email" type="email" required placeholder="Your email address" autocomplete="email">
+      <button class="btn">Join the list</button>
+    </form>
+  </div>
+</section>
 </main>
-<footer><div class="footergrid"><div><div class="footerlogo">the vibe<span>check</span></div><p>Wear your mood.<br>Good outfits for questionable decisions.</p></div><div><h4>THE STORE</h4><a href="#shop">Shop all</a><br><a href="#moods">The moods</a><br><a href="#shop">New drops</a></div><div><h4>THE DETAILS</h4><a href="#story">Our vibe</a><br><a href="#story">Size guide</a><br><a href="#story">Shipping & returns</a></div><div><h4>SAY HELLO</h4><a href="mailto:hello@thevibecheck.store">Email us</a><br><a href="#">Instagram ↗</a><br><a href="#">Pinterest ↗</a></div></div><div class="copyright">© 2026 THE VIBE CHECK. MADE FOR THE MOOD YOU'RE IN.</div></footer>
-<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>YOUR BAG <span id="drawerCount" style="color:var(--red);font:13px var(--mono)">(0)</span></h2><button class="close" onclick="closeCart()">×</button></div><div class="cartitems" id="cartItems"></div><div class="cartfoot"><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><p style="font:10px var(--mono);color:var(--muted);margin:0 0 14px">Shipping calculated at checkout. Free shipping over ₹1,999.</p><button class="cta full" onclick="notify('Checkout is a demo right now. Payment setup comes next.')">CONTINUE TO CHECKOUT →</button></div></aside><div class="toast" id="toast"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="fbrand">The Vibe <i>Check</i></div><p>Good outfits for questionable decisions.<br>Independent streetwear from Bengaluru.</p></div>
+      <div><h4>Shop</h4><a href="#shop">All products</a><a href="#japan">Japan After Dark</a><a href="#devlok">Devlok</a><a href="#shop" onclick="setFilter('cat')">Cat Club</a></div>
+      <div><h4>Help</h4><a href="#japan" onclick="sizeGuide(event)">Size guide</a><a href="#join">Shipping: free over ₹1,999</a><a href="#join">Exchanges within 7 days</a><a href="mailto:hello@thevibecheck.store">Contact us</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="legal"><span>© 2026 The Vibe Check. All artwork original.</span><span>Prices in INR, taxes included.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside class="bag" id="bag" aria-label="Shopping bag" aria-hidden="true">
+  <div class="bag-head"><h2>Your bag (<span id="bagCount2">0</span>)</h2><button class="x" onclick="closeAll()" aria-label="Close bag">×</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="bag-foot" id="bagFoot">
+    <div class="progress" id="progress"></div>
+    <div class="sum"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <button class="btn" onclick="toast('Checkout isn’t connected yet. Payments come next.')">Checkout</button>
+  </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details"><div class="panel"><button class="x" onclick="closeAll()" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const catalog=[
-{id:1,name:'Overthink Club Tee',mood:'Japan After Dark',price:999,old:1499,tag:'BESTSELLER',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85',desc:'For minds that never log off.'},
-{id:2,name:'Main Character Energy',mood:'Gods of Olympus',price:1199,old:1599,tag:'NEW DROP',img:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=85',desc:'The plot is yours. Dress accordingly.'},
-{id:3,name:'After Hours Oversized',mood:'Japan After Dark',price:1299,old:1799,tag:'LIMITED',img:'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=85',desc:'City lights. Zero plans.'},
-{id:4,name:'Ancient Energy Tee',mood:'Lost Civilisations',price:1099,old:1499,tag:'FAN FAVOURITE',img:'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=85',desc:'Old souls. New rules.'},
-{id:5,name:'Divine Chaos Tee',mood:'Gods of Olympus',price:999,old:1399,tag:'JUST LANDED',img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=85',desc:'A little mythology, a lot of attitude.'},
-{id:6,name:'Devlok Graphic Tee',mood:'Devlok',price:1199,old:1599,tag:'ART SERIES',img:'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=85',desc:'Rooted in stories. Made for now.'},
-{id:7,name:'Raven State Hoodie',mood:'Valhalla Rising',price:1899,old:2499,tag:'LIMITED',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85',desc:'Quiet confidence. Heavy energy.'},
-{id:8,name:'Questionable Decisions',mood:'Lost Civilisations',price:999,old:1499,tag:'CULT CLASSIC',img:'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=85',desc:'At least the outfit makes sense.'}
+const SIZES=['S','M','L','XL','XXL'];
+const FREE=1999;
+const WORLDS={japan:'Japan After Dark',devlok:'Devlok',cat:'Cat Club'};
+const P=[
+ {id:'ronin',world:'japan',name:'Ronin Under the Red Sun',short:'Ronin',price:1499,colour:'Washed black',hex:'#2a2725',pill:'Front and back print',
+  desc:'A kitsune-masked ronin stands in the waves under a red sun on the front. On the back, a koi climbs through cherry blossoms. Washed black oversized tee.',
+  imgs:[['japan-men-card','Front, worn'],['japan-men-back','Back print, worn'],['japan-women-card','Front, worn'],['japan-women-back','Back print, worn'],['japan-detail','Print detail'],['japan-four-view','All four views']]},
+ {id:'hanuman',world:'devlok',name:'Hanuman',short:'Hanuman',price:1499,colour:'Black',hex:'#1d1b1a',pill:'New',
+  desc:'Hanuman gazes over a saffron Lanka skyline, with his name in Devanagari below. A small orange trident sits on the back neck. Black oversized tee.',
+  pos:'50% 0%',imgs:[['devlok-men-card','Front, worn'],['devlok-women-card','Front, worn'],['devlok-front-flat','Front, flat'],['devlok-back-flat','Back, flat'],['devlok-detail','Print detail']]},
+ {id:'tumse-shades',world:'cat',name:'Tum Se Na Ho Payega: Shades',short:'Shades Cat',price:1299,colour:'Black',hex:'#1d1b1a',pill:'Cat Club',flat:true,
+  desc:'Our cat, sunglasses on, leaning on the words he lives by. Big front print on a black oversized tee.',
+  imgs:[['tumse-shades-tee','Front, flat'],['tumse-shades-art','Artwork']]},
+ {id:'tumse-chair',world:'cat',name:'Tum Se Na Ho Payega: Office Chair',short:'Office Chair Cat',price:1299,colour:'Off-white',hex:'#efe9de',pill:'Cat Club',flat:true,light:true,
+  desc:'Feet up, coffee mug that says “try harder bro”, a to-do list with one honest box left unticked. Black-and-red print on an off-white oversized tee.',
+  imgs:[['tumse-chair-tee','Front, flat'],['tumse-chair-art','Artwork']]}
 ];
-let activeMood='All',cart=[];try{const savedCart=JSON.parse(localStorage.getItem('vibe-cart')||'[]');cart=Array.isArray(savedCart)?savedCart.filter(x=>catalog.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0):[]}catch(e){cart=[]}
+const VOTES=['Kal se pakka.','Salary aayi. Salary gayi.','Delulu is the solulu.','Main character, background salary.','Manager nahi, dameger ho.','Seen. Ignored. Thriving.','Mera mood? Pending hai.','Panga nahi, Gen-Z hai mai.','Battery 2%, attitude 100%.','Jugaad se ho jayega.','Busy looking busy.',"I have a plan. Unfortunately, it's terrible."];
+
+const $=id=>document.getElementById(id);
 const money=n=>'₹'+n.toLocaleString('en-IN');
-function renderProducts(){let q=(document.getElementById('search')?.value||'').toLowerCase(),sort=document.getElementById('sort')?.value||'featured';let items=catalog.filter(p=>(activeMood==='All'||p.mood===activeMood)&&[p.name,p.mood,p.desc].join(' ').toLowerCase().includes(q));if(sort==='low')items.sort((a,b)=>a.price-b.price);if(sort==='high')items.sort((a,b)=>b.price-a.price);document.getElementById('products').innerHTML=items.map(p=>`<article class="product"><div class="product-image"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span><button class="heart" aria-label="Save ${p.name}" onclick="notify('Wishlist is coming soon ✳')">♡</button><button class="quickadd" onclick="addToCart(${p.id})">QUICK ADD　＋</button></div><div class="product-meta"><h3>${p.name}</h3><p>${p.mood} · Oversized fit</p><span class="price">${money(p.price)} <del>${money(p.old)}</del></span><span class="rating">★ 4.8</span></div></article>`).join('')||'<p style="font:12px var(--mono);color:var(--muted)">No moods found. Try another search.</p>'}
-function filterMood(m){activeMood=m;document.getElementById('productHeading').textContent=m.toUpperCase()+'.';renderProducts()}
-function toggleMobileMenu(){const menu=document.getElementById('mobile-menu');const trigger=document.getElementById('mobileMenuTrigger');menu.classList.toggle('open');trigger.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')}
-function closeMobileMenu(){document.getElementById('mobile-menu')?.classList.remove('open');document.getElementById('mobileMenuTrigger')?.setAttribute('aria-expanded','false')}
-function toggleShopMenu(){document.getElementById('shop-menu').classList.toggle('open')}
-function toggleMenMenu(){document.getElementById('shop-menu').classList.remove('open');document.getElementById('women-menu').classList.remove('open');document.getElementById('men-menu').classList.toggle('open')}
-function toggleWomenMenu(){document.getElementById('shop-menu').classList.remove('open');document.getElementById('men-menu').classList.remove('open');document.getElementById('women-menu').classList.toggle('open')}
-function selectWomenCategory(category){document.getElementById('women-menu').classList.remove('open');activeMood='All';document.getElementById('search').value='';document.getElementById('productHeading').textContent='WOMEN / '+category.toUpperCase()+'.';renderProducts();notify('Women · '+category+' selected — catalogue categories are being populated.')}
-function selectMenCategory(category){document.getElementById('men-menu').classList.remove('open');activeMood='All';document.getElementById('search').value='';document.getElementById('productHeading').textContent=category.toUpperCase()+'.';renderProducts();notify(category+' selected — catalogue categories are being populated.')}
-document.addEventListener('click',e=>{if(!e.target.closest('.nav')&&!e.target.closest('#men-menu')&&!e.target.closest('#women-menu')&&!e.target.closest('#shop-menu')&&!e.target.closest('#mobile-menu')){closeMobileMenu();document.getElementById('shop-menu')?.classList.remove('open');document.getElementById('men-menu')?.classList.remove('open');document.getElementById('women-menu')?.classList.remove('open')}});
-function focusSearch(){document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('search').focus(),450)}
-function save(){localStorage.setItem('vibe-cart',JSON.stringify(cart));updateCart()}
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();notify('Added to your bag ✳')}
-function updateCart(){let count=cart.reduce((s,x)=>s+x.qty,0),sum=cart.reduce((s,x)=>s+x.qty*catalog.find(p=>p.id===x.id).price,0);document.getElementById('bagCount').textContent=count;document.getElementById('drawerCount').textContent='('+count+')';document.getElementById('subtotal').textContent=money(sum);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{let p=catalog.find(p=>p.id===x.id);return `<div class="cartrow"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} · ${p.mood}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><b style="font-size:12px">${money(p.price*x.qty)}</b></div>`}).join(''):'<div class="empty">YOUR BAG IS TAKING A BREATHER.<br>GO FIND YOUR MOOD ✳</div>'}
-function changeQty(id,n){let x=cart.find(x=>x.id===id);x.qty+=n;if(x.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
-function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('backdrop').classList.add('open')}
-function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('backdrop').classList.remove('open')}
-let toastTimer;function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-renderProducts();updateCart();
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const byId=id=>P.find(p=>p.id===id);
+const src=k=>`assets/${k}.webp`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let bag=store.get('tvc-bag-v3',[]).filter(l=>byId(l.id)&&SIZES.includes(l.size)&&Number.isInteger(l.qty)&&l.qty>0);
+let filter='all';
+let voted=store.get('tvc-votes',[]);
+const view={}; // product id -> {img, size}
+
+/* ---------- product detail (spotlight + modal) ---------- */
+function pdp(p,scope){
+  const v=view[p.id+scope]||(view[p.id+scope]={img:0,size:null});
+  const [k,label]=p.imgs[v.img];
+  const contain=k.endsWith('-art')||k.includes('flat')||k==='japan-four-view'||k.endsWith('-tee');
+  return `<div class="pdp">
+    <div class="gallery">
+      <div class="thumbs" role="group" aria-label="Product images">${p.imgs.map(([t,l],i)=>`<button aria-pressed="${i===v.img}" aria-label="${esc(l)}" onclick="pickImg('${p.id}',${i},'${scope}')"><img src="${src(t)}" alt="" loading="lazy"></button>`).join('')}</div>
+      <div class="stage"><img class="${contain?'contain':''}" src="${src(k)}" alt="${esc(p.name)}, ${esc(label.toLowerCase())}" style="object-position:${!contain&&p.pos?p.pos:'50% 50%'}"></div>
+    </div>
+    <div class="info">
+      <div class="world-tag">${WORLDS[p.world]}</div>
+      <h3 class="display">${esc(p.name)}</h3>
+      <div class="price">${money(p.price)}</div>
+      <div class="tax">Taxes included. Free shipping over ${money(FREE)}.</div>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="opt-label">Colour <span><i class="swatch" style="background:${p.hex}"></i>${p.colour}</span></div>
+      <div class="opt-label" style="margin-top:18px">Size <a class="link" href="#size" onclick="sizeGuide(event)" style="font-weight:500;font-size:13px">Size guide</a></div>
+      <div class="sizes" role="group" aria-label="Choose a size">${SIZES.map(s=>`<button aria-pressed="${v.size===s}" onclick="pickSize('${p.id}','${s}','${scope}')">${s}</button>`).join('')}</div>
+      <div class="hint" id="hint-${p.id}${scope}">${v.size?`Size ${v.size} selected. Oversized fit, so size down for a closer fit.`:'Oversized fit. Take your usual size for the boxy look.'}</div>
+      <div class="buy"><button class="btn" onclick="addFrom('${p.id}','${scope}')">Add to bag, ${money(p.price)}</button></div>
+      <div class="acc">
+        <details><summary>Fit and size</summary><p>Oversized with dropped shoulders and a boxy body. Take your usual size for the intended loose fit, or one size down for a closer fit.</p></details>
+        <details><summary>Fabric and care</summary><p>Heavyweight cotton jersey. Wash inside out in cold water and don't iron directly on the print.</p></details>
+        <details><summary>Shipping and returns</summary><p>Free shipping across India on orders over ${money(FREE)}. Wrong size? Exchange it within 7 days of delivery.</p></details>
+      </div>
+    </div>
+  </div>`;
+}
+function paintSpotlight(){$('spotlight').innerHTML=pdp(byId('ronin'),'s')}
+function rerender(id,scope){if(scope==='s')paintSpotlight();else $('modalBody').innerHTML=pdp(byId(id),'m')}
+function pickImg(id,i,scope='s'){(view[id+scope]||(view[id+scope]={img:0,size:null})).img=i;rerender(id,scope)}
+function pickSize(id,s,scope){view[id+scope].size=s;rerender(id,scope)}
+function addFrom(id,scope){
+  const v=view[id+scope];
+  if(!v.size){const h=$('hint-'+id+scope);h.textContent='Pick a size first.';h.classList.add('err');return}
+  add(id,v.size);
+}
+function openProduct(id){
+  view[id+'m']={img:0,size:null};
+  $('modalBody').innerHTML=pdp(byId(id),'m');
+  $('modal').classList.add('open');$('scrim').classList.add('open');document.body.style.overflow='hidden';
+  setTimeout(()=>$('modal').querySelector('.sizes button')?.focus(),50);
+}
+function sizeGuide(e){e.preventDefault();toast('Oversized fit: your usual size gives the boxy look. Size down for a closer fit.')}
+
+/* ---------- grid ---------- */
+function paintFilters(){
+  const opts=[['all','All'],...Object.entries(WORLDS)];
+  $('filters').innerHTML=opts.map(([k,l])=>`<button aria-pressed="${filter===k}" onclick="setFilter('${k}',false)">${l}</button>`).join('');
+}
+function setFilter(k,scroll=true){
+  filter=k;paintFilters();paintGrid();
+  $('shopTitle').textContent=k==='all'?'Shop all.':WORLDS[k]+'.';
+  if(scroll&&k==='cat')setTimeout(()=>$('shop').scrollIntoView({behavior:'smooth'}),0);
+}
+function paintGrid(){
+  const items=P.filter(p=>filter==='all'||p.world===filter);
+  $('grid').innerHTML=items.map(p=>{
+    const flat=p.flat?`flat${p.light?' light':''}`:'';
+    return `<article class="card">
+      <button class="media" onclick="openProduct('${p.id}')" aria-label="View ${esc(p.name)}">
+        <span class="pill">${esc(p.pill)}</span>
+        <img class="${flat}" src="${src(p.imgs[0][0])}" alt="" style="object-position:${p.pos||'50% 50%'}">
+        <img class="alt ${flat}" src="${src(p.imgs[1][0])}" alt="" loading="lazy" style="object-position:${p.pos||'50% 50%'}">
+      </button>
+      <div class="meta"><h3>${esc(p.name)}</h3><span class="price">${money(p.price)}</span><span class="sub"><i class="swatch" style="background:${p.hex}"></i>${WORLDS[p.world]}, ${p.colour.toLowerCase()}</span></div>
+    </article>`}).join('');
+}
+
+/* ---------- votes ---------- */
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 40+h%160}
+function paintVotes(){
+  $('votes').innerHTML=VOTES.map((v,i)=>{const on=voted.includes(i);return `<button class="vote" aria-pressed="${on}" onclick="vote(${i})"><q>${esc(v)}</q><span class="row"><span>${on?'You voted':'Tap to vote'}</span><b>${on?'✓ Literally me':'Literally me'}</b></span></button>`}).join('');
+}
+function vote(i){voted=voted.includes(i)?voted.filter(x=>x!==i):[...voted,i];store.set('tvc-votes',voted);paintVotes();if(voted.includes(i))toast('Vote counted. We’ll tell you if it gets printed.')}
+
+/* ---------- bag ---------- */
+function add(id,size){
+  const l=bag.find(l=>l.id===id&&l.size===size);l?l.qty++:bag.push({id,size,qty:1});
+  saveBag();toast(`${byId(id).short}, size ${size}, added to bag`);
+  closeModalOnly();openBag();
+}
+function setQty(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);saveBag()}
+function removeLine(i){bag.splice(i,1);saveBag()}
+function saveBag(){store.set('tvc-bag-v3',bag);paintBag()}
+function paintBag(){
+  const count=bag.reduce((s,l)=>s+l.qty,0),sum=bag.reduce((s,l)=>s+l.qty*byId(l.id).price,0);
+  $('bagCount').textContent=count;$('bagCount2').textContent=count;$('subtotal').textContent=money(sum);
+  $('bagFoot').style.display=bag.length?'':'none';
+  const left=FREE-sum;
+  $('progress').innerHTML=(left>0?`Add ${money(left)} more for free shipping.`:'You’ve unlocked free shipping.')+`<div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>`;
+  $('lines').innerHTML=bag.length?bag.map((l,i)=>{const p=byId(l.id);return `<div class="line">
+    <img src="${src(p.imgs[0][0])}" alt="" style="${p.flat?'object-fit:contain':''}">
+    <div><h4>${esc(p.name)}</h4><small>${p.colour}, size ${l.size}</small><br>
+      <span class="qty"><button onclick="setQty(${i},-1)" aria-label="Decrease quantity">−</button><span>${l.qty}</span><button onclick="setQty(${i},1)" aria-label="Increase quantity">+</button></span>
+      <button class="rm" onclick="removeLine(${i})">Remove</button></div>
+    <b>${money(p.price*l.qty)}</b></div>`}).join(''):`<div class="empty"><p>Your bag is empty. Kal se pakka?</p><a class="btn" href="#shop" onclick="closeAll()">Shop Drop 002</a></div>`;
+}
+function openBag(){$('bag').classList.add('open');$('bag').setAttribute('aria-hidden','false');$('scrim').classList.add('open')}
+function closeModalOnly(){$('modal').classList.remove('open');document.body.style.overflow=''}
+function closeAll(){closeModalOnly();$('bag').classList.remove('open');$('bag').setAttribute('aria-hidden','true');$('scrim').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* ---------- misc ---------- */
+function toggleNav(force){const m=$('mnav'),o=force===undefined?!m.classList.contains('open'):force;m.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)}
+function goSearch(){setFilter('all',false);$('shop').scrollIntoView({behavior:'smooth'})}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+paintSpotlight();paintFilters();paintGrid();paintVotes();paintBag();
 </script>
-</body></html>
+</body>
+</html>

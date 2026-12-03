@@ -3,7 +3,8 @@
 Independent streetwear storefront. Good outfits for questionable decisions.
 
 ## Stack
-- Static HTML, CSS and JavaScript
+- Static HTML, CSS and JavaScript (single `index.html`)
+- Product photography and artwork in `assets/` (WebP); Archivo self-hosted in `assets/fonts/` (OFL)
 - Cart state persisted in browser localStorage
 - Deployed on Vercel from the `main` branch
 
